@@ -1,0 +1,85 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "jyotrix-engine",
+    "license": {
+      "name": "AGPL-3.0-only",
+      "identifier": "AGPL-3.0-only"
+    },
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "error"
+            ],
+            "title": "Status"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "ephemeris_version": {
+            "type": "string",
+            "title": "Ephemeris Version"
+          },
+          "ephe_files_present": {
+            "type": "boolean",
+            "title": "Ephe Files Present"
+          },
+          "ephe_problems": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ephe Problems"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "engine_version",
+          "ephemeris_version",
+          "ephe_files_present",
+          "ephe_problems"
+        ],
+        "title": "HealthResponse"
+      }
+    }
+  }
+}

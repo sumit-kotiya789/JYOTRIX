@@ -1,0 +1,7 @@
+lib/engine-types.ts
+lib/generated/
+.next/
+next-env.d.ts
+package-lock.json
+playwright-report/
+test-results/

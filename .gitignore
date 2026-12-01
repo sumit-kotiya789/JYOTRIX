@@ -1,0 +1,43 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# node / next
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+web/lib/generated/
+web/test-results/
+web/playwright-report/
+web/blob-report/
+coverage/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Swiss Ephemeris data (downloaded, never committed)
+*.se1
+engine/ephe/*
+!engine/ephe/.gitkeep
+
+# GeoNames dumps (downloaded, never committed)
+geo/data/
+cities*.txt
+cities*.zip
+allCountries*
+alternateNames*
+admin1Codes*.txt
+countryInfo.txt
+
+# local tools / OS
+.tools/
+.DS_Store
+Thumbs.db

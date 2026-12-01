@@ -1,0 +1,40 @@
+# Future hosting / container runs only. Local development is native (docs/SPEC.md A17).
+# Not exercised yet: no container runtime on the dev machine.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: jyotrix
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: jyotrix
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jyotrix"]
+      interval: 5s
+
+  mailpit:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:8025:8025"]
+
+  engine:
+    build: ./engine
+
+  migrate:
+    build: { context: ./web, target: build }
+    command: npx prisma migrate deploy
+    environment:
+      DATABASE_URL: postgresql://jyotrix:${POSTGRES_PASSWORD}@postgres:5432/jyotrix
+    depends_on: { postgres: { condition: service_healthy } }
+
+  web:
+    build: ./web
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgresql://jyotrix:${POSTGRES_PASSWORD}@postgres:5432/jyotrix
+      ENGINE_URL: http://engine:8000
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      engine: { condition: service_healthy }
+
+volumes:
+  pgdata:

@@ -1,0 +1,48 @@
+{
+  "brand": {
+    "name": "Jyotrix",
+    "nativeName": "ज्योत्रिक्स",
+    "tagline": "The Complete Astrology Ecosystem"
+  },
+  "meta": {
+    "description": "Vedic astrology for everyone and for professional Pandits: Kundali, Panchang and matching, in Hindi and English."
+  },
+  "a11y": { "skip": "Skip to content", "home": "Jyotrix home" },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "kundali": "Kundali",
+    "panchang": "Panchang",
+    "matching": "Matching",
+    "saved": "Saved",
+    "clients": "Clients"
+  },
+  "home": { "modules": "Modules" },
+  "modules": {
+    "kundali": { "name": "Jyotrix Kundali", "desc": "Birth charts & calculations" },
+    "panchang": { "name": "Jyotrix Panchang", "desc": "Tithi, Muhurat & calendar" },
+    "pro": { "name": "Jyotrix Pro", "desc": "Professional astrologer suite" },
+    "api": { "name": "Jyotrix API", "desc": "Developer infrastructure" },
+    "learn": { "name": "Jyotrix Learn", "desc": "Astrology learning academy" },
+    "research": { "name": "Jyotrix Research", "desc": "Astronomy & astrology research" },
+    "connect": { "name": "Jyotrix Connect", "desc": "Pandit and user community" },
+    "ai": { "name": "Jyotrix AI", "desc": "Intelligent chart assistant" }
+  },
+  "status": { "soon": "Coming soon", "invite": "For astrologers — by invitation" },
+  "placeholder": { "body": "This section is being built. Coming soon." },
+  "settings": {
+    "open": "Settings",
+    "title": "Appearance & language",
+    "theme": "Theme",
+    "language": "Language",
+    "close": "Close",
+    "toggleMode": "Switch light / dark mode",
+    "switchLanguage": "हिन्दी में देखें"
+  },
+  "themes": { "terracotta": "Terracotta", "navy": "Midnight Navy", "sage": "Sage", "plum": "Plum Night" },
+  "footer": {
+    "engine": "Calculation engine",
+    "source": "Source (AGPL-3.0)",
+    "offline": "offline"
+  }
+}

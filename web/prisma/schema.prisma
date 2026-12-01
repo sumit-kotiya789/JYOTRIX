@@ -1,0 +1,294 @@
+// Jyotrix data model (spec §7 + amendments A1-A3, A13).
+// Auth tables follow Better Auth's core schema + admin plugin fields; M2 wires the library
+// and reconciles with `@better-auth/cli generate`.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  PANDIT
+  ADMIN
+}
+
+// UI preferences: values match cookie/URL values, so no mapping code.
+enum Locale {
+  en
+  hi
+}
+
+enum Theme {
+  terracotta
+  navy
+  sage
+  plum
+}
+
+enum ThemeMode {
+  dark
+  light
+}
+
+enum ChartStyle {
+  north
+  south
+}
+
+enum TimeAccuracy {
+  EXACT
+  APPROX
+  UNKNOWN
+}
+
+enum OffsetSource {
+  TZDB
+  MANUAL
+}
+
+enum Preset {
+  PARASHARI
+  KP
+  CUSTOM
+}
+
+enum Ayanamsha {
+  LAHIRI
+  KP
+  RAMAN
+  TRUE_CHITRAPAKSHA
+  YUKTESHWAR
+  FAGAN_BRADLEY
+}
+
+enum HouseSystem {
+  WHOLE_SIGN
+  SRIPATI
+  PLACIDUS
+}
+
+enum NodeType {
+  MEAN
+  TRUE
+}
+
+// ---------- auth (Better Auth) ----------
+
+model User {
+  id            String   @id
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // admin plugin: "disabled" Pandit = banned (sign-in blocked, sessions revoked)
+  role       Role      @default(USER)
+  banned     Boolean?  @default(false)
+  banReason  String?
+  banExpires DateTime?
+
+  locale         Locale     @default(en)
+  theme          Theme      @default(terracotta)
+  themeMode      ThemeMode  @default(dark)
+  chartStyle     ChartStyle @default(north)
+  defaultPlaceId Int?
+  defaultPlace   Place?     @relation(fields: [defaultPlaceId], references: [geonameId])
+
+  sessions      Session[]
+  accounts      Account[]
+  panditProfile PanditProfile?
+  clients       Client[]
+  birthRecords  BirthRecord[]
+  chartNotes    ChartNote[]
+  matchResults  MatchResult[]
+
+  @@map("users")
+}
+
+model Session {
+  id             String   @id
+  expiresAt      DateTime
+  token          String   @unique
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  ipAddress      String?
+  userAgent      String?
+  impersonatedBy String?
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+// providerId "credential" holds the argon2 password hash in `password`.
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+// Email verification and password reset tokens.
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+// ---------- domain ----------
+
+model PanditProfile {
+  userId      String  @id
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName String
+  logoUrl     String?
+  phone       String?
+  bio         String?
+
+  @@map("pandit_profiles")
+}
+
+model Client {
+  id           String        @id @default(cuid())
+  panditId     String
+  pandit       User          @relation(fields: [panditId], references: [id])
+  name         String
+  phone        String?
+  email        String?
+  notes        String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  birthRecords BirthRecord[]
+
+  @@index([panditId, name])
+  @@map("clients")
+}
+
+// Immutable: an edit creates a new row with version+1 and supersedesId -> previous.
+model BirthRecord {
+  id               String       @id @default(cuid())
+  ownerUserId      String
+  owner            User         @relation(fields: [ownerUserId], references: [id])
+  clientId         String?
+  client           Client?      @relation(fields: [clientId], references: [id])
+  name             String
+  birthDateLocal   DateTime     @db.Date
+  birthTimeLocal   DateTime     @db.Time(0)
+  timeAccuracy     TimeAccuracy @default(EXACT)
+  placeName        String
+  geonameId        Int?
+  place            Place?       @relation(fields: [geonameId], references: [geonameId])
+  lat              Float
+  lon              Float
+  tzId             String
+  utcOffsetSeconds Int
+  offsetSource     OffsetSource @default(TZDB)
+  datetimeUtc      DateTime
+  version          Int          @default(1)
+  supersedesId     String?      @unique
+  supersedes       BirthRecord? @relation("BirthRecordVersions", fields: [supersedesId], references: [id])
+  supersededBy     BirthRecord? @relation("BirthRecordVersions")
+  createdAt        DateTime     @default(now())
+  charts           Chart[]
+
+  @@index([ownerUserId])
+  @@index([clientId])
+  @@map("birth_records")
+}
+
+// Snapshot: config change = new Chart, never an update.
+model Chart {
+  id               String        @id @default(cuid())
+  birthRecordId    String
+  birthRecord      BirthRecord   @relation(fields: [birthRecordId], references: [id])
+  preset           Preset
+  ayanamsha        Ayanamsha
+  houseSystem      HouseSystem
+  nodeType         NodeType
+  config           Json // exact engine request config (incl. bhava_chalit, dasha year length)
+  engineVersion    String
+  ephemerisVersion String
+  resultJson       Json
+  createdAt        DateTime      @default(now())
+  notes            ChartNote[]
+  matchesAsA       MatchResult[] @relation("MatchChartA")
+  matchesAsB       MatchResult[] @relation("MatchChartB")
+
+  @@index([birthRecordId])
+  @@map("charts")
+}
+
+model ChartNote {
+  id        String   @id @default(cuid())
+  chartId   String
+  chart     Chart    @relation(fields: [chartId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([chartId])
+  @@map("chart_notes")
+}
+
+model MatchResult {
+  id            String   @id @default(cuid())
+  ownerUserId   String
+  owner         User     @relation(fields: [ownerUserId], references: [id])
+  chartAId      String
+  chartA        Chart    @relation("MatchChartA", fields: [chartAId], references: [id])
+  chartBId      String
+  chartB        Chart    @relation("MatchChartB", fields: [chartBId], references: [id])
+  engineVersion String
+  resultJson    Json
+  createdAt     DateTime @default(now())
+
+  @@index([ownerUserId])
+  @@map("match_results")
+}
+
+// GeoNames import (M2 adds search indexes).
+model Place {
+  geonameId    Int           @id
+  name         String
+  asciiName    String
+  altNamesHi   String?
+  admin1       String?
+  country      String        @db.Char(2)
+  lat          Float
+  lon          Float
+  tzId         String
+  population   Int           @default(0)
+  users        User[]
+  birthRecords BirthRecord[]
+
+  @@map("places")
+}
