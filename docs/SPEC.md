@@ -25,6 +25,9 @@
 | A17 | Local runtime | **No Docker for local dev.** Native: PostgreSQL 17 Windows service, engine via `uv`, web via `npm`, Mailpit as single binary (from M2). `docker-compose.yml` + Dockerfiles kept for future hosting, not used daily. |
 | A17a | Local DB | Project-owned PostgreSQL 17 cluster at `H:/PROJECTS/pgdata-jyotrix`, port 5435, role `jyotrix` (scram-sha-256, random 24-char alphanumeric password in `.env` only). Managed by `npm run db:start` / `db:stop` / `db:status`. PG 18 install lacks `share/`, so PG 17 binaries are used. System Postgres service untouched. |
 | A18 | Health endpoint | `/v1/health` is `GET` (no input); calculation endpoints stay `POST`. |
+| A19 | Calc config (M1) | Every request carries `config`: `preset` (default PARASHARI; fills unspecified fields, explicit fields win), `ayanamsha` (default `LAHIRI` = SE_SIDM_LAHIRI; also `LAHIRI_1940`, `LAHIRI_VP285`, `LAHIRI_ICRC`, `KP`, `KP_VP291`, `RAMAN`, `TRUE_CHITRAPAKSHA`, `YUKTESHWAR`, `FAGAN_BRADLEY`), `house_system`, `node_type` (default MEAN), `bhava_chalit`, `dasha_year_days` (365.25 default, 365.2425, 360), `sunrise` (default UPPER_LIMB_REFRACTION; used from M3). Response echoes the resolved config for storage in `Chart.config`. |
+| A20 | Engine threading | pyswisseph state is per thread; each worker thread sets the ephe path on first use, and calculations hold a lock. Without this, worker threads silently computed with Moshier (caught by the FLG_SWIEPH guard). |
+| A21 | Golden data | Format and JHora copy steps in [GOLDEN_DATA.md](GOLDEN_DATA.md). |
 | — | Deferred questions | Manglik variant, Ashtakoota variant + cancellation rules → ask at M3. PDF worker, logo storage → ask at M4. |
 
 ---

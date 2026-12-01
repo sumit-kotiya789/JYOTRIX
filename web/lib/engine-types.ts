@@ -21,10 +21,220 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/chart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Chart */
+        post: operations["chart_v1_chart_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/dasha/vimshottari": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dasha */
+        post: operations["dasha_v1_dasha_vimshottari_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * Ayanamsha
+         * @enum {string}
+         */
+        Ayanamsha: "LAHIRI" | "LAHIRI_1940" | "LAHIRI_VP285" | "LAHIRI_ICRC" | "KP" | "KP_VP291" | "RAMAN" | "TRUE_CHITRAPAKSHA" | "YUKTESHWAR" | "FAGAN_BRADLEY";
+        /** BhavaChalit */
+        BhavaChalit: {
+            /** Madhya */
+            madhya: number[];
+            /**
+             * Sandhi
+             * @description start of bhavas 1-12
+             */
+            sandhi: number[];
+        };
+        /** CalcConfig */
+        CalcConfig: {
+            /** @default PARASHARI */
+            preset: components["schemas"]["Preset"];
+            /** @default LAHIRI */
+            ayanamsha: components["schemas"]["Ayanamsha"];
+            /** @default WHOLE_SIGN */
+            house_system: components["schemas"]["HouseSystem"];
+            /** @default MEAN */
+            node_type: components["schemas"]["NodeType"];
+            /**
+             * Bhava Chalit
+             * @default false
+             */
+            bhava_chalit: boolean;
+            /**
+             * Dasha Year Days
+             * @default 365.25
+             * @enum {number}
+             */
+            dasha_year_days: 365.25 | 365.2425 | 360;
+            /** @default UPPER_LIMB_REFRACTION */
+            sunrise: components["schemas"]["Sunrise"];
+        };
+        /** CalcRequest */
+        CalcRequest: {
+            /**
+             * Datetime Utc
+             * Format: date-time
+             */
+            datetime_utc: string;
+            /** Lat */
+            lat: number;
+            /** Lon */
+            lon: number;
+            /**
+             * @default {
+             *       "preset": "PARASHARI",
+             *       "ayanamsha": "LAHIRI",
+             *       "house_system": "WHOLE_SIGN",
+             *       "node_type": "MEAN",
+             *       "bhava_chalit": true,
+             *       "dasha_year_days": 365.25,
+             *       "sunrise": "UPPER_LIMB_REFRACTION"
+             *     }
+             */
+            config: components["schemas"]["CalcConfig"];
+        };
+        /** ChartResponse */
+        ChartResponse: {
+            /** Engine Version */
+            engine_version: string;
+            /** Ephemeris Version */
+            ephemeris_version: string;
+            config: components["schemas"]["CalcConfig"];
+            /** Julian Day Ut */
+            julian_day_ut: number;
+            /** Ayanamsha Value */
+            ayanamsha_value: number;
+            ascendant: components["schemas"]["Point"];
+            /** Grahas */
+            grahas: components["schemas"]["GrahaPosition"][];
+            houses: components["schemas"]["HousesOut"];
+            bhava_chalit: components["schemas"]["BhavaChalit"] | null;
+            /** Warnings */
+            warnings: string[];
+        };
+        /** DashaPeriod */
+        DashaPeriod: {
+            /**
+             * Lord
+             * @enum {string}
+             */
+            lord: "SUN" | "MOON" | "MARS" | "MERCURY" | "JUPITER" | "VENUS" | "SATURN" | "RAHU" | "KETU";
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /**
+             * End
+             * Format: date-time
+             */
+            end: string;
+            /**
+             * Sub
+             * @default []
+             */
+            sub: components["schemas"]["DashaPeriod"][];
+        };
+        /** DashaResponse */
+        DashaResponse: {
+            /** Engine Version */
+            engine_version: string;
+            /** Ephemeris Version */
+            ephemeris_version: string;
+            config: components["schemas"]["CalcConfig"];
+            /** Moon Longitude */
+            moon_longitude: number;
+            /** Moon Nakshatra */
+            moon_nakshatra: number;
+            /**
+             * Balance Years
+             * @description remaining years of the first Mahadasha at birth
+             */
+            balance_years: number;
+            /** Mahadashas */
+            mahadashas: components["schemas"]["DashaPeriod"][];
+        };
+        /** GrahaPosition */
+        GrahaPosition: {
+            /** Longitude */
+            longitude: number;
+            /**
+             * Sign
+             * @description 1 = Aries .. 12 = Pisces
+             */
+            sign: number;
+            /** Degree In Sign */
+            degree_in_sign: number;
+            /**
+             * Nakshatra
+             * @description 1 = Ashwini .. 27 = Revati
+             */
+            nakshatra: number;
+            /** Pada */
+            pada: number;
+            /**
+             * Nakshatra Lord
+             * @enum {string}
+             */
+            nakshatra_lord: "SUN" | "MOON" | "MARS" | "MERCURY" | "JUPITER" | "VENUS" | "SATURN" | "RAHU" | "KETU";
+            /** D9 Sign */
+            d9_sign: number;
+            /** House */
+            house: number;
+            /**
+             * Name
+             * @enum {string}
+             */
+            name: "SUN" | "MOON" | "MARS" | "MERCURY" | "JUPITER" | "VENUS" | "SATURN" | "RAHU" | "KETU";
+            /** Latitude */
+            latitude: number;
+            /**
+             * Speed
+             * @description degrees/day in longitude
+             */
+            speed: number;
+            /** Retrograde */
+            retrograde: boolean;
+            /**
+             * Bhava
+             * @description Bhava Chalit (Sripati) bhava, when requested
+             */
+            bhava?: number | null;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
         /** HealthResponse */
         HealthResponse: {
             /**
@@ -40,6 +250,80 @@ export interface components {
             ephe_files_present: boolean;
             /** Ephe Problems */
             ephe_problems: string[];
+        };
+        /**
+         * HouseSystem
+         * @enum {string}
+         */
+        HouseSystem: "WHOLE_SIGN" | "SRIPATI" | "PLACIDUS";
+        /** HousesOut */
+        HousesOut: {
+            system: components["schemas"]["HouseSystem"];
+            /** System Used */
+            system_used: string;
+            /**
+             * Cusps
+             * @description start of houses 1-12
+             */
+            cusps: number[];
+            /** Mc */
+            mc: number;
+        };
+        /**
+         * NodeType
+         * @enum {string}
+         */
+        NodeType: "MEAN" | "TRUE";
+        /** Point */
+        Point: {
+            /** Longitude */
+            longitude: number;
+            /**
+             * Sign
+             * @description 1 = Aries .. 12 = Pisces
+             */
+            sign: number;
+            /** Degree In Sign */
+            degree_in_sign: number;
+            /**
+             * Nakshatra
+             * @description 1 = Ashwini .. 27 = Revati
+             */
+            nakshatra: number;
+            /** Pada */
+            pada: number;
+            /**
+             * Nakshatra Lord
+             * @enum {string}
+             */
+            nakshatra_lord: "SUN" | "MOON" | "MARS" | "MERCURY" | "JUPITER" | "VENUS" | "SATURN" | "RAHU" | "KETU";
+            /** D9 Sign */
+            d9_sign: number;
+            /** House */
+            house: number;
+        };
+        /**
+         * Preset
+         * @enum {string}
+         */
+        Preset: "PARASHARI" | "KP" | "CUSTOM";
+        /**
+         * Sunrise
+         * @enum {string}
+         */
+        Sunrise: "UPPER_LIMB_REFRACTION" | "UPPER_LIMB_NO_REFRACTION" | "CENTER_REFRACTION" | "CENTER_NO_REFRACTION";
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
         };
     };
     responses: never;
@@ -75,6 +359,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    chart_v1_chart_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalcRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChartResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dasha_v1_dasha_vimshottari_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalcRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashaResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

@@ -57,9 +57,14 @@ enum Preset {
   CUSTOM
 }
 
+// Mirrors engine CalcConfig.ayanamsha.
 enum Ayanamsha {
   LAHIRI
+  LAHIRI_1940
+  LAHIRI_VP285
+  LAHIRI_ICRC
   KP
+  KP_VP291
   RAMAN
   TRUE_CHITRAPAKSHA
   YUKTESHWAR

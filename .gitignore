@@ -41,3 +41,6 @@ countryInfo.txt
 .tools/
 .DS_Store
 Thumbs.db
+
+# Jagannatha Hora installer (proprietary, large)
+JHora/

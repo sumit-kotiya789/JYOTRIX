@@ -36,10 +36,483 @@
           }
         }
       }
+    },
+    "/v1/chart": {
+      "post": {
+        "summary": "Chart",
+        "operationId": "chart_v1_chart_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalcRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChartResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dasha/vimshottari": {
+      "post": {
+        "summary": "Dasha",
+        "operationId": "dasha_v1_dasha_vimshottari_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalcRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "Ayanamsha": {
+        "type": "string",
+        "enum": [
+          "LAHIRI",
+          "LAHIRI_1940",
+          "LAHIRI_VP285",
+          "LAHIRI_ICRC",
+          "KP",
+          "KP_VP291",
+          "RAMAN",
+          "TRUE_CHITRAPAKSHA",
+          "YUKTESHWAR",
+          "FAGAN_BRADLEY"
+        ],
+        "title": "Ayanamsha"
+      },
+      "BhavaChalit": {
+        "properties": {
+          "madhya": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Madhya"
+          },
+          "sandhi": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Sandhi",
+            "description": "start of bhavas 1-12"
+          }
+        },
+        "type": "object",
+        "required": [
+          "madhya",
+          "sandhi"
+        ],
+        "title": "BhavaChalit"
+      },
+      "CalcConfig": {
+        "properties": {
+          "preset": {
+            "$ref": "#/components/schemas/Preset",
+            "default": "PARASHARI"
+          },
+          "ayanamsha": {
+            "$ref": "#/components/schemas/Ayanamsha",
+            "default": "LAHIRI"
+          },
+          "house_system": {
+            "$ref": "#/components/schemas/HouseSystem",
+            "default": "WHOLE_SIGN"
+          },
+          "node_type": {
+            "$ref": "#/components/schemas/NodeType",
+            "default": "MEAN"
+          },
+          "bhava_chalit": {
+            "type": "boolean",
+            "title": "Bhava Chalit",
+            "default": false
+          },
+          "dasha_year_days": {
+            "type": "number",
+            "enum": [
+              365.25,
+              365.2425,
+              360.0
+            ],
+            "title": "Dasha Year Days",
+            "default": 365.25
+          },
+          "sunrise": {
+            "$ref": "#/components/schemas/Sunrise",
+            "default": "UPPER_LIMB_REFRACTION"
+          }
+        },
+        "type": "object",
+        "title": "CalcConfig"
+      },
+      "CalcRequest": {
+        "properties": {
+          "datetime_utc": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Datetime Utc"
+          },
+          "lat": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon"
+          },
+          "config": {
+            "$ref": "#/components/schemas/CalcConfig",
+            "default": {
+              "preset": "PARASHARI",
+              "ayanamsha": "LAHIRI",
+              "house_system": "WHOLE_SIGN",
+              "node_type": "MEAN",
+              "bhava_chalit": true,
+              "dasha_year_days": 365.25,
+              "sunrise": "UPPER_LIMB_REFRACTION"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "datetime_utc",
+          "lat",
+          "lon"
+        ],
+        "title": "CalcRequest"
+      },
+      "ChartResponse": {
+        "properties": {
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "ephemeris_version": {
+            "type": "string",
+            "title": "Ephemeris Version"
+          },
+          "config": {
+            "$ref": "#/components/schemas/CalcConfig"
+          },
+          "julian_day_ut": {
+            "type": "number",
+            "title": "Julian Day Ut"
+          },
+          "ayanamsha_value": {
+            "type": "number",
+            "title": "Ayanamsha Value"
+          },
+          "ascendant": {
+            "$ref": "#/components/schemas/Point"
+          },
+          "grahas": {
+            "items": {
+              "$ref": "#/components/schemas/GrahaPosition"
+            },
+            "type": "array",
+            "title": "Grahas"
+          },
+          "houses": {
+            "$ref": "#/components/schemas/HousesOut"
+          },
+          "bhava_chalit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BhavaChalit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "engine_version",
+          "ephemeris_version",
+          "config",
+          "julian_day_ut",
+          "ayanamsha_value",
+          "ascendant",
+          "grahas",
+          "houses",
+          "bhava_chalit",
+          "warnings"
+        ],
+        "title": "ChartResponse"
+      },
+      "DashaPeriod": {
+        "properties": {
+          "lord": {
+            "type": "string",
+            "enum": [
+              "SUN",
+              "MOON",
+              "MARS",
+              "MERCURY",
+              "JUPITER",
+              "VENUS",
+              "SATURN",
+              "RAHU",
+              "KETU"
+            ],
+            "title": "Lord"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "sub": {
+            "items": {
+              "$ref": "#/components/schemas/DashaPeriod"
+            },
+            "type": "array",
+            "title": "Sub",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "lord",
+          "start",
+          "end"
+        ],
+        "title": "DashaPeriod"
+      },
+      "DashaResponse": {
+        "properties": {
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "ephemeris_version": {
+            "type": "string",
+            "title": "Ephemeris Version"
+          },
+          "config": {
+            "$ref": "#/components/schemas/CalcConfig"
+          },
+          "moon_longitude": {
+            "type": "number",
+            "title": "Moon Longitude"
+          },
+          "moon_nakshatra": {
+            "type": "integer",
+            "title": "Moon Nakshatra"
+          },
+          "balance_years": {
+            "type": "number",
+            "title": "Balance Years",
+            "description": "remaining years of the first Mahadasha at birth"
+          },
+          "mahadashas": {
+            "items": {
+              "$ref": "#/components/schemas/DashaPeriod"
+            },
+            "type": "array",
+            "title": "Mahadashas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "engine_version",
+          "ephemeris_version",
+          "config",
+          "moon_longitude",
+          "moon_nakshatra",
+          "balance_years",
+          "mahadashas"
+        ],
+        "title": "DashaResponse"
+      },
+      "GrahaPosition": {
+        "properties": {
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "sign": {
+            "type": "integer",
+            "title": "Sign",
+            "description": "1 = Aries .. 12 = Pisces"
+          },
+          "degree_in_sign": {
+            "type": "number",
+            "title": "Degree In Sign"
+          },
+          "nakshatra": {
+            "type": "integer",
+            "title": "Nakshatra",
+            "description": "1 = Ashwini .. 27 = Revati"
+          },
+          "pada": {
+            "type": "integer",
+            "title": "Pada"
+          },
+          "nakshatra_lord": {
+            "type": "string",
+            "enum": [
+              "SUN",
+              "MOON",
+              "MARS",
+              "MERCURY",
+              "JUPITER",
+              "VENUS",
+              "SATURN",
+              "RAHU",
+              "KETU"
+            ],
+            "title": "Nakshatra Lord"
+          },
+          "d9_sign": {
+            "type": "integer",
+            "title": "D9 Sign"
+          },
+          "house": {
+            "type": "integer",
+            "title": "House"
+          },
+          "name": {
+            "type": "string",
+            "enum": [
+              "SUN",
+              "MOON",
+              "MARS",
+              "MERCURY",
+              "JUPITER",
+              "VENUS",
+              "SATURN",
+              "RAHU",
+              "KETU"
+            ],
+            "title": "Name"
+          },
+          "latitude": {
+            "type": "number",
+            "title": "Latitude"
+          },
+          "speed": {
+            "type": "number",
+            "title": "Speed",
+            "description": "degrees/day in longitude"
+          },
+          "retrograde": {
+            "type": "boolean",
+            "title": "Retrograde"
+          },
+          "bhava": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bhava",
+            "description": "Bhava Chalit (Sripati) bhava, when requested"
+          }
+        },
+        "type": "object",
+        "required": [
+          "longitude",
+          "sign",
+          "degree_in_sign",
+          "nakshatra",
+          "pada",
+          "nakshatra_lord",
+          "d9_sign",
+          "house",
+          "name",
+          "latitude",
+          "speed",
+          "retrograde"
+        ],
+        "title": "GrahaPosition"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
       "HealthResponse": {
         "properties": {
           "status": {
@@ -79,6 +552,174 @@
           "ephe_problems"
         ],
         "title": "HealthResponse"
+      },
+      "HouseSystem": {
+        "type": "string",
+        "enum": [
+          "WHOLE_SIGN",
+          "SRIPATI",
+          "PLACIDUS"
+        ],
+        "title": "HouseSystem"
+      },
+      "HousesOut": {
+        "properties": {
+          "system": {
+            "$ref": "#/components/schemas/HouseSystem"
+          },
+          "system_used": {
+            "type": "string",
+            "title": "System Used"
+          },
+          "cusps": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Cusps",
+            "description": "start of houses 1-12"
+          },
+          "mc": {
+            "type": "number",
+            "title": "Mc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "system",
+          "system_used",
+          "cusps",
+          "mc"
+        ],
+        "title": "HousesOut"
+      },
+      "NodeType": {
+        "type": "string",
+        "enum": [
+          "MEAN",
+          "TRUE"
+        ],
+        "title": "NodeType"
+      },
+      "Point": {
+        "properties": {
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "sign": {
+            "type": "integer",
+            "title": "Sign",
+            "description": "1 = Aries .. 12 = Pisces"
+          },
+          "degree_in_sign": {
+            "type": "number",
+            "title": "Degree In Sign"
+          },
+          "nakshatra": {
+            "type": "integer",
+            "title": "Nakshatra",
+            "description": "1 = Ashwini .. 27 = Revati"
+          },
+          "pada": {
+            "type": "integer",
+            "title": "Pada"
+          },
+          "nakshatra_lord": {
+            "type": "string",
+            "enum": [
+              "SUN",
+              "MOON",
+              "MARS",
+              "MERCURY",
+              "JUPITER",
+              "VENUS",
+              "SATURN",
+              "RAHU",
+              "KETU"
+            ],
+            "title": "Nakshatra Lord"
+          },
+          "d9_sign": {
+            "type": "integer",
+            "title": "D9 Sign"
+          },
+          "house": {
+            "type": "integer",
+            "title": "House"
+          }
+        },
+        "type": "object",
+        "required": [
+          "longitude",
+          "sign",
+          "degree_in_sign",
+          "nakshatra",
+          "pada",
+          "nakshatra_lord",
+          "d9_sign",
+          "house"
+        ],
+        "title": "Point"
+      },
+      "Preset": {
+        "type": "string",
+        "enum": [
+          "PARASHARI",
+          "KP",
+          "CUSTOM"
+        ],
+        "title": "Preset"
+      },
+      "Sunrise": {
+        "type": "string",
+        "enum": [
+          "UPPER_LIMB_REFRACTION",
+          "UPPER_LIMB_NO_REFRACTION",
+          "CENTER_REFRACTION",
+          "CENTER_NO_REFRACTION"
+        ],
+        "title": "Sunrise"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
       }
     }
   }

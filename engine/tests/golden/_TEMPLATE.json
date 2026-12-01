@@ -1,0 +1,52 @@
+{
+  "id": "case-001",
+  "description": "What this case covers, e.g. Moon near nakshatra boundary",
+  "source": {
+    "software": "Jagannatha Hora",
+    "version": "COPY FROM Help > About",
+    "recorded_on": "YYYY-MM-DD"
+  },
+  "jhora_settings": {
+    "ayanamsa": "COPY VERBATIM",
+    "nodes": "COPY VERBATIM (mean / true)",
+    "house_or_bhava_system": "COPY VERBATIM",
+    "dasa_year_length": "COPY VERBATIM",
+    "sunrise_definition": "COPY VERBATIM"
+  },
+  "birth": {
+    "date_local": "YYYY-MM-DD",
+    "time_local": "HH:MM:SS",
+    "utc_offset": "+05:30",
+    "place": "City, Country",
+    "lat": "DD N MM' SS\"",
+    "lon": "DDD E MM' SS\""
+  },
+  "config": {
+    "preset": "CUSTOM",
+    "ayanamsha": "LAHIRI",
+    "house_system": "WHOLE_SIGN",
+    "node_type": "MEAN",
+    "bhava_chalit": true,
+    "dasha_year_days": 365.25
+  },
+  "expected": {
+    "ascendant": "DD Sg MM' SS.ss\"",
+    "grahas": {
+      "SUN": "DD Sg MM' SS.ss\"",
+      "MOON": "DD Sg MM' SS.ss\"",
+      "MARS": "DD Sg MM' SS.ss\"",
+      "MERCURY": "DD Sg MM' SS.ss\"",
+      "JUPITER": "DD Sg MM' SS.ss\"",
+      "VENUS": "DD Sg MM' SS.ss\"",
+      "SATURN": "DD Sg MM' SS.ss\"",
+      "RAHU": "DD Sg MM' SS.ss\"",
+      "KETU": "DD Sg MM' SS.ss\""
+    },
+    "bhava_madhya": ["12 values, optional"],
+    "bhava_sandhi": ["12 values, optional"],
+    "vimshottari": [
+      { "md": "RAHU", "start": "YYYY-MM-DD" },
+      { "md": "RAHU", "ad": "JUPITER", "start": "YYYY-MM-DD" }
+    ]
+  }
+}
