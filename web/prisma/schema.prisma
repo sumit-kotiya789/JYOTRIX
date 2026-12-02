@@ -103,6 +103,8 @@ model User {
   theme          Theme      @default(terracotta)
   themeMode      ThemeMode  @default(dark)
   chartStyle     ChartStyle @default(north)
+  // Matching settings (spec A27-A29): system, Manglik house set, cancellation toggles.
+  matchingPrefs  Json       @default("{}")
   defaultPlaceId Int?
   defaultPlace   Place?     @relation(fields: [defaultPlaceId], references: [geonameId])
 

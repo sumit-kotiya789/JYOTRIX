@@ -112,10 +112,110 @@
           }
         }
       }
+    },
+    "/v1/panchang": {
+      "post": {
+        "summary": "Panchang",
+        "operationId": "panchang_v1_panchang_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PanchangRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanchangResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "invalid input or no sunrise"
+          }
+        }
+      }
+    },
+    "/v1/matching": {
+      "post": {
+        "summary": "Matching",
+        "operationId": "matching_v1_matching_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchingResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AshtakootaOut": {
+        "properties": {
+          "kootas": {
+            "items": {
+              "$ref": "#/components/schemas/KootaOut"
+            },
+            "type": "array",
+            "title": "Kootas"
+          },
+          "total": {
+            "type": "number",
+            "title": "Total"
+          },
+          "adjusted_total": {
+            "type": "number",
+            "title": "Adjusted Total"
+          },
+          "max_total": {
+            "type": "number",
+            "title": "Max Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kootas",
+          "total",
+          "adjusted_total",
+          "max_total"
+        ],
+        "title": "AshtakootaOut"
+      },
       "Ayanamsha": {
         "type": "string",
         "enum": [
@@ -228,6 +328,12 @@
               "dasha_year_days": 365.25,
               "sunrise": "UPPER_LIMB_REFRACTION"
             }
+          },
+          "time_known": {
+            "type": "boolean",
+            "title": "Time Known",
+            "description": "false: Lagna is left out of the Manglik check",
+            "default": true
           }
         },
         "type": "object",
@@ -237,6 +343,44 @@
           "lon"
         ],
         "title": "CalcRequest"
+      },
+      "CancellationOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "NADI_SAME_RASI_DIFF_NAKSHATRA",
+              "NADI_SAME_NAKSHATRA_DIFF_RASI",
+              "NADI_SAME_NAKSHATRA_DIFF_PADA",
+              "BHAKOOT_SAME_LORD",
+              "BHAKOOT_FRIENDLY_LORDS",
+              "MANGLIK_BOTH"
+            ],
+            "title": "Id"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "applies": {
+            "type": "boolean",
+            "title": "Applies",
+            "description": "the rule's condition holds"
+          },
+          "effective": {
+            "type": "boolean",
+            "title": "Effective",
+            "description": "enabled, applies, and its dosha is present"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "enabled",
+          "applies",
+          "effective"
+        ],
+        "title": "CancellationOut"
       },
       "ChartResponse": {
         "properties": {
@@ -282,6 +426,14 @@
               }
             ]
           },
+          "manglik": {
+            "items": {
+              "$ref": "#/components/schemas/ManglikOut"
+            },
+            "type": "array",
+            "title": "Manglik",
+            "description": "one entry per house set (spec A27)"
+          },
           "warnings": {
             "items": {
               "type": "string"
@@ -301,6 +453,7 @@
           "grahas",
           "houses",
           "bhava_chalit",
+          "manglik",
           "warnings"
         ],
         "title": "ChartResponse"
@@ -394,6 +547,57 @@
           "mahadashas"
         ],
         "title": "DashaResponse"
+      },
+      "DashakootaOut": {
+        "properties": {
+          "poruthams": {
+            "items": {
+              "$ref": "#/components/schemas/PoruthamOut"
+            },
+            "type": "array",
+            "title": "Poruthams"
+          },
+          "matches": {
+            "type": "integer",
+            "title": "Matches"
+          },
+          "partial": {
+            "type": "integer",
+            "title": "Partial"
+          }
+        },
+        "type": "object",
+        "required": [
+          "poruthams",
+          "matches",
+          "partial"
+        ],
+        "title": "DashakootaOut"
+      },
+      "ElementSpan": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "number"
+        ],
+        "title": "ElementSpan"
       },
       "GrahaPosition": {
         "properties": {
@@ -593,6 +797,446 @@
         ],
         "title": "HousesOut"
       },
+      "Interval": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "Interval"
+      },
+      "KaranaSpan": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "type": {
+            "type": "integer",
+            "title": "Type",
+            "description": "1 Bava, 2 Balava, 3 Kaulava, 4 Taitila, 5 Gara, 6 Vanija, 7 Vishti, 8 Shakuni, 9 Chatushpada, 10 Naga, 11 Kimstughna"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "number",
+          "type"
+        ],
+        "title": "KaranaSpan"
+      },
+      "KootaOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "VARNA",
+              "VASHYA",
+              "TARA",
+              "YONI",
+              "GRAHA_MAITRI",
+              "GANA",
+              "BHAKOOT",
+              "NADI"
+            ],
+            "title": "Id"
+          },
+          "max_points": {
+            "type": "number",
+            "title": "Max Points"
+          },
+          "points": {
+            "type": "number",
+            "title": "Points"
+          },
+          "adjusted_points": {
+            "type": "number",
+            "title": "Adjusted Points"
+          },
+          "groom": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Groom",
+            "description": "group, count or lord behind the score"
+          },
+          "bride": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Bride"
+          },
+          "cancelled_by": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "NADI_SAME_RASI_DIFF_NAKSHATRA",
+                "NADI_SAME_NAKSHATRA_DIFF_RASI",
+                "NADI_SAME_NAKSHATRA_DIFF_PADA",
+                "BHAKOOT_SAME_LORD",
+                "BHAKOOT_FRIENDLY_LORDS",
+                "MANGLIK_BOTH"
+              ]
+            },
+            "type": "array",
+            "title": "Cancelled By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "max_points",
+          "points",
+          "adjusted_points",
+          "groom",
+          "bride",
+          "cancelled_by"
+        ],
+        "title": "KootaOut"
+      },
+      "ManglikMatchOut": {
+        "properties": {
+          "groom": {
+            "$ref": "#/components/schemas/ManglikOut"
+          },
+          "bride": {
+            "$ref": "#/components/schemas/ManglikOut"
+          },
+          "dosha": {
+            "type": "boolean",
+            "title": "Dosha",
+            "description": "Manglik mismatch remains after cancellations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "groom",
+          "bride",
+          "dosha"
+        ],
+        "title": "ManglikMatchOut"
+      },
+      "ManglikOut": {
+        "properties": {
+          "houses": {
+            "type": "string",
+            "enum": [
+              "STANDARD",
+              "NARROW"
+            ],
+            "title": "Houses",
+            "description": "STANDARD = 1,2,4,7,8,12; NARROW = 1,4,7,8,12"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/ManglikReference"
+            },
+            "type": "array",
+            "title": "References"
+          },
+          "mars_sign": {
+            "type": "integer",
+            "title": "Mars Sign"
+          },
+          "mars_dignity": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "OWN",
+                  "EXALTED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mars Dignity"
+          },
+          "raw_severity": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "LOW",
+              "HIGH"
+            ],
+            "title": "Raw Severity"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "LOW",
+              "HIGH"
+            ],
+            "title": "Severity",
+            "description": "after the Mars dignity reduction"
+          },
+          "reduced": {
+            "type": "boolean",
+            "title": "Reduced"
+          },
+          "is_manglik": {
+            "type": "boolean",
+            "title": "Is Manglik"
+          }
+        },
+        "type": "object",
+        "required": [
+          "houses",
+          "references",
+          "mars_sign",
+          "mars_dignity",
+          "raw_severity",
+          "severity",
+          "reduced",
+          "is_manglik"
+        ],
+        "title": "ManglikOut"
+      },
+      "ManglikReference": {
+        "properties": {
+          "reference": {
+            "type": "string",
+            "enum": [
+              "LAGNA",
+              "MOON",
+              "VENUS"
+            ],
+            "title": "Reference"
+          },
+          "house": {
+            "type": "integer",
+            "title": "House",
+            "description": "Mars' house counted by sign from the reference"
+          },
+          "dosha": {
+            "type": "boolean",
+            "title": "Dosha"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reference",
+          "house",
+          "dosha"
+        ],
+        "title": "ManglikReference"
+      },
+      "MatchingOptions": {
+        "properties": {
+          "system": {
+            "type": "string",
+            "enum": [
+              "ASHTAKOOTA",
+              "DASHAKOOTA"
+            ],
+            "title": "System",
+            "default": "ASHTAKOOTA"
+          },
+          "manglik_houses": {
+            "type": "string",
+            "enum": [
+              "STANDARD",
+              "NARROW"
+            ],
+            "title": "Manglik Houses",
+            "default": "STANDARD"
+          },
+          "cancellations": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "propertyNames": {
+              "enum": [
+                "NADI_SAME_RASI_DIFF_NAKSHATRA",
+                "NADI_SAME_NAKSHATRA_DIFF_RASI",
+                "NADI_SAME_NAKSHATRA_DIFF_PADA",
+                "BHAKOOT_SAME_LORD",
+                "BHAKOOT_FRIENDLY_LORDS",
+                "MANGLIK_BOTH"
+              ]
+            },
+            "type": "object",
+            "title": "Cancellations",
+            "description": "rule id -> enabled; rules left out are enabled"
+          }
+        },
+        "type": "object",
+        "title": "MatchingOptions"
+      },
+      "MatchingRequest": {
+        "properties": {
+          "groom": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "bride": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "config": {
+            "$ref": "#/components/schemas/CalcConfig",
+            "default": {
+              "preset": "PARASHARI",
+              "ayanamsha": "LAHIRI",
+              "house_system": "WHOLE_SIGN",
+              "node_type": "MEAN",
+              "bhava_chalit": true,
+              "dasha_year_days": 365.25,
+              "sunrise": "UPPER_LIMB_REFRACTION"
+            }
+          },
+          "options": {
+            "$ref": "#/components/schemas/MatchingOptions",
+            "default": {
+              "system": "ASHTAKOOTA",
+              "manglik_houses": "STANDARD",
+              "cancellations": {}
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "groom",
+          "bride"
+        ],
+        "title": "MatchingRequest"
+      },
+      "MatchingResponse": {
+        "properties": {
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "ephemeris_version": {
+            "type": "string",
+            "title": "Ephemeris Version"
+          },
+          "config": {
+            "$ref": "#/components/schemas/CalcConfig"
+          },
+          "options": {
+            "$ref": "#/components/schemas/MatchingOptions"
+          },
+          "rules_status": {
+            "type": "string",
+            "const": "draft",
+            "title": "Rules Status",
+            "description": "scoring tables and cancellations await verification (A29)",
+            "default": "draft"
+          },
+          "groom_moon": {
+            "$ref": "#/components/schemas/MoonOut"
+          },
+          "bride_moon": {
+            "$ref": "#/components/schemas/MoonOut"
+          },
+          "ashtakoota": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AshtakootaOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dashakoota": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DashakootaOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cancellations": {
+            "items": {
+              "$ref": "#/components/schemas/CancellationOut"
+            },
+            "type": "array",
+            "title": "Cancellations"
+          },
+          "manglik": {
+            "$ref": "#/components/schemas/ManglikMatchOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "engine_version",
+          "ephemeris_version",
+          "config",
+          "options",
+          "groom_moon",
+          "bride_moon",
+          "ashtakoota",
+          "dashakoota",
+          "cancellations",
+          "manglik"
+        ],
+        "title": "MatchingResponse"
+      },
+      "MoonOut": {
+        "properties": {
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "sign": {
+            "type": "integer",
+            "title": "Sign"
+          },
+          "nakshatra": {
+            "type": "integer",
+            "title": "Nakshatra"
+          },
+          "pada": {
+            "type": "integer",
+            "title": "Pada"
+          }
+        },
+        "type": "object",
+        "required": [
+          "longitude",
+          "sign",
+          "nakshatra",
+          "pada"
+        ],
+        "title": "MoonOut"
+      },
       "NodeType": {
         "type": "string",
         "enum": [
@@ -600,6 +1244,225 @@
           "TRUE"
         ],
         "title": "NodeType"
+      },
+      "PanchangRequest": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date",
+            "description": "local calendar date"
+          },
+          "utc_offset_seconds": {
+            "type": "integer",
+            "maximum": 50400.0,
+            "minimum": -50400.0,
+            "title": "Utc Offset Seconds",
+            "description": "local clock offset from UTC on that date"
+          },
+          "lat": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon"
+          },
+          "config": {
+            "$ref": "#/components/schemas/CalcConfig",
+            "default": {
+              "preset": "PARASHARI",
+              "ayanamsha": "LAHIRI",
+              "house_system": "WHOLE_SIGN",
+              "node_type": "MEAN",
+              "bhava_chalit": true,
+              "dasha_year_days": 365.25,
+              "sunrise": "UPPER_LIMB_REFRACTION"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "utc_offset_seconds",
+          "lat",
+          "lon"
+        ],
+        "title": "PanchangRequest"
+      },
+      "PanchangResponse": {
+        "properties": {
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "ephemeris_version": {
+            "type": "string",
+            "title": "Ephemeris Version"
+          },
+          "config": {
+            "$ref": "#/components/schemas/CalcConfig"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "vara": {
+            "type": "integer",
+            "title": "Vara",
+            "description": "weekday at sunrise, 1 = Sunday .. 7 = Saturday"
+          },
+          "sunrise": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Sunrise"
+          },
+          "sunset": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Sunset"
+          },
+          "next_sunrise": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Next Sunrise"
+          },
+          "moonrise": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Moonrise",
+            "description": "None when the Moon does not rise that date"
+          },
+          "moonset": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Moonset"
+          },
+          "ayanamsha_value": {
+            "type": "number",
+            "title": "Ayanamsha Value",
+            "description": "at sunrise"
+          },
+          "tithi": {
+            "items": {
+              "$ref": "#/components/schemas/ElementSpan"
+            },
+            "type": "array",
+            "title": "Tithi",
+            "description": "1-15 Shukla, 16-30 Krishna; every tithi current between sunrise and next"
+          },
+          "nakshatra": {
+            "items": {
+              "$ref": "#/components/schemas/ElementSpan"
+            },
+            "type": "array",
+            "title": "Nakshatra",
+            "description": "Moon's nakshatra, 1 = Ashwini"
+          },
+          "yoga": {
+            "items": {
+              "$ref": "#/components/schemas/ElementSpan"
+            },
+            "type": "array",
+            "title": "Yoga",
+            "description": "1 = Vishkambha .. 27 = Vaidhriti"
+          },
+          "karana": {
+            "items": {
+              "$ref": "#/components/schemas/KaranaSpan"
+            },
+            "type": "array",
+            "title": "Karana",
+            "description": "number 1..60 within the lunar month"
+          },
+          "rahu_kaal": {
+            "$ref": "#/components/schemas/Interval"
+          },
+          "yamaganda": {
+            "$ref": "#/components/schemas/Interval"
+          },
+          "gulika_kaal": {
+            "$ref": "#/components/schemas/Interval"
+          },
+          "abhijit": {
+            "$ref": "#/components/schemas/Interval"
+          }
+        },
+        "type": "object",
+        "required": [
+          "engine_version",
+          "ephemeris_version",
+          "config",
+          "date",
+          "vara",
+          "sunrise",
+          "sunset",
+          "next_sunrise",
+          "moonrise",
+          "moonset",
+          "ayanamsha_value",
+          "tithi",
+          "nakshatra",
+          "yoga",
+          "karana",
+          "rahu_kaal",
+          "yamaganda",
+          "gulika_kaal",
+          "abhijit"
+        ],
+        "title": "PanchangResponse"
+      },
+      "Person": {
+        "properties": {
+          "datetime_utc": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Datetime Utc"
+          },
+          "lat": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon"
+          },
+          "time_known": {
+            "type": "boolean",
+            "title": "Time Known",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "datetime_utc",
+          "lat",
+          "lon"
+        ],
+        "title": "Person"
       },
       "Point": {
         "properties": {
@@ -661,6 +1524,65 @@
           "house"
         ],
         "title": "Point"
+      },
+      "PoruthamOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "DINA",
+              "GANA",
+              "MAHENDRA",
+              "STREE_DEERGHA",
+              "YONI",
+              "RASI",
+              "RASI_ADHIPATI",
+              "VASYA",
+              "RAJJU",
+              "VEDHA"
+            ],
+            "title": "Id"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "MATCH",
+              "PARTIAL",
+              "NO"
+            ],
+            "title": "Result"
+          },
+          "groom": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Groom"
+          },
+          "bride": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Bride"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "result",
+          "groom",
+          "bride"
+        ],
+        "title": "PoruthamOut"
       },
       "Preset": {
         "type": "string",

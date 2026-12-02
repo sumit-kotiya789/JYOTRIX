@@ -1,6 +1,8 @@
 """Assemble /v1/chart and /v1/dasha/vimshottari results from the pure modules."""
 
-from app.core import ephemeris, houses
+from dataclasses import asdict
+
+from app.core import ephemeris, houses, manglik
 from app.core import nakshatra as nk
 from app.core.dasha.vimshottari import Period, vimshottari
 from app.core.vargas import d9
@@ -12,6 +14,7 @@ from app.schemas.calc import (
     DashaResponse,
     GrahaPosition,
     HousesOut,
+    ManglikOut,
     Point,
 )
 from app.version import ENGINE_VERSION, EPHEMERIS_VERSION
@@ -29,6 +32,25 @@ def _point(lon: float, cusps: list[float]) -> dict[str, object]:
         "d9_sign": d9(lon),
         "house": houses.house_of(lon, cusps),
     }
+
+
+def manglik_out(
+    bodies: dict[str, ephemeris.Body], ascendant: float | None, house_set: str
+) -> ManglikOut:
+    refs = {"MOON": bodies["MOON"].longitude, "VENUS": bodies["VENUS"].longitude}
+    if ascendant is not None:
+        refs = {"LAGNA": ascendant, **refs}
+    m = manglik.manglik(bodies["MARS"].longitude, refs, house_set)
+    return ManglikOut(
+        houses=house_set,  # type: ignore[arg-type]
+        references=[asdict(r) for r in m.references],  # type: ignore[misc]
+        mars_sign=m.mars_sign,
+        mars_dignity=m.mars_dignity,  # type: ignore[arg-type]
+        raw_severity=m.raw_severity,  # type: ignore[arg-type]
+        severity=m.severity,  # type: ignore[arg-type]
+        reduced=m.reduced,
+        is_manglik=m.severity != "NONE",
+    )
 
 
 def build_chart(req: CalcRequest) -> ChartResponse:
@@ -61,6 +83,10 @@ def build_chart(req: CalcRequest) -> ChartResponse:
         grahas=grahas,
         houses=HousesOut(system=h.system, system_used=h.system_used, cusps=h.cusps, mc=h.mc),  # type: ignore[arg-type]
         bhava_chalit=BhavaChalit(madhya=chalit[0], sandhi=chalit[1]) if chalit else None,
+        manglik=[
+            manglik_out(bodies, h.ascendant if req.time_known else None, hs)
+            for hs in manglik.HOUSE_SETS
+        ],
         warnings=h.warnings,
     )
 

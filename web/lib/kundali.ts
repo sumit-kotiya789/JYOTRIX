@@ -58,7 +58,13 @@ export async function createKundali(userId: string, input: KundaliInput) {
   const time = input.timeAccuracy === "UNKNOWN" ? NOON : input.time!.padEnd(8, ":00").slice(0, 8);
   const manual = input.offset ? parseOffset(input.offset) : null;
   const { utc, offsetSeconds, status } = resolveUtc(input.date, time, place.tzId, manual);
-  const req = { datetime_utc: utc.toISOString(), lat: place.lat, lon: place.lon, config: DEFAULT_CONFIG as CalcConfig };
+  const req = {
+    datetime_utc: utc.toISOString(),
+    lat: place.lat,
+    lon: place.lon,
+    config: DEFAULT_CONFIG as CalcConfig,
+    time_known: input.timeAccuracy !== "UNKNOWN",
+  };
 
   const [chart, dasha] = await Promise.all([engineChart(req), engineDasha(req)]);
   const result: KundaliResult = { chart, dasha, tzStatus: status };

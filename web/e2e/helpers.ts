@@ -54,7 +54,14 @@ export const alertText = (page: Page) => page.locator('p[role="alert"]');
 
 export async function createKundali(
   page: Page,
-  opts: { name: string; date: string; time?: string; accuracy?: "EXACT" | "APPROX" | "UNKNOWN"; place?: RegExp },
+  opts: {
+    name: string;
+    date: string;
+    time?: string;
+    accuracy?: "EXACT" | "APPROX" | "UNKNOWN";
+    place?: RegExp;
+    expectUrl?: RegExp;
+  },
 ) {
   await formReady(page);
   const form = visibleForm(page);
@@ -64,5 +71,8 @@ export async function createKundali(
   if (opts.time) await form.locator('input[name="time"]').fill(opts.time);
   await pickPlace(page, "Varanasi", opts.place ?? /^Varanasi, Uttar Pradesh/);
   await form.locator("button:not([type=button])").last().click();
-  await expect(page).toHaveURL(/\/kundali\/[a-z0-9]+$/, { timeout: 20_000 });
+  await expect(page).toHaveURL(opts.expectUrl ?? /\/kundali\/[a-z0-9]+$/, { timeout: 20_000 });
 }
+
+/** Elements by test id, ignoring copies kept hidden by <Activity>. */
+export const visibleTestId = (page: Page, id: string) => page.locator(`[data-testid="${id}"]:visible`);

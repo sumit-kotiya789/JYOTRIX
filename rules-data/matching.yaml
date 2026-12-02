@@ -1,0 +1,38 @@
+# jyotrix-rules: marriage matching (Ashtakoota, Dashakoota, cancellations). Spec A28, A29.
+# DRAFT written by Claude as plain-language summaries of commonly taught meanings.
+# Every entry is status: draft. Cancellation sources name the text they are commonly
+# attributed to; the verse has NOT been checked. TODO(astro-verify): an astrologer must review,
+# cite chapter/verse and approve before launch; scoring must also match JHora golden cases.
+meta:
+  status: draft
+  source: unverified
+
+KOOTAS:
+  VARNA: { source: unverified, status: draft, en: "Varna compares temperament and spiritual outlook, grouped by the Moon sign's element.", hi: "वर्ण चंद्र राशि के तत्व के आधार पर स्वभाव और आध्यात्मिक दृष्टिकोण की तुलना करता है।" }
+  VASHYA: { source: unverified, status: draft, en: "Vashya looks at mutual attraction and how easily each partner influences the other.", hi: "वश्य आपसी आकर्षण और एक-दूसरे पर प्रभाव की सहजता को देखता है।" }
+  TARA: { source: unverified, status: draft, en: "Tara counts the nakshatras between the two Moons in both directions; it is linked to fortune and well-being.", hi: "तारा दोनों चंद्र नक्षत्रों के बीच की गिनती दोनों दिशाओं में करता है; यह भाग्य और कुशलता से जुड़ा है।" }
+  YONI: { source: unverified, status: draft, en: "Yoni compares the animal symbol of each nakshatra; it is linked to physical and intimate compatibility.", hi: "योनि प्रत्येक नक्षत्र के पशु प्रतीक की तुलना करती है; यह शारीरिक और अंतरंग अनुकूलता से जुड़ी है।" }
+  GRAHA_MAITRI: { source: unverified, status: draft, en: "Graha Maitri checks the friendship between the lords of the two Moon signs; it reflects mental and intellectual harmony.", hi: "ग्रह मैत्री दोनों चंद्र राशियों के स्वामियों की मित्रता देखती है; यह मानसिक और बौद्धिक सामंजस्य दिखाती है।" }
+  GANA: { source: unverified, status: draft, en: "Gana groups nakshatras as Deva, Manushya or Rakshasa and compares basic nature.", hi: "गण नक्षत्रों को देव, मनुष्य या राक्षस में बाँटकर मूल स्वभाव की तुलना करता है।" }
+  BHAKOOT: { source: unverified, status: draft, en: "Bhakoot looks at how far apart the two Moon signs are; 2/12, 5/9 and 6/8 positions score zero.", hi: "भकूट दोनों चंद्र राशियों की दूरी देखता है; 2/12, 5/9 और 6/8 स्थितियों में शून्य अंक मिलते हैं।" }
+  NADI: { source: unverified, status: draft, en: "Nadi divides nakshatras into Adi, Madhya and Antya; the same Nadi for both scores zero and is traditionally linked to health and progeny.", hi: "नाड़ी नक्षत्रों को आदि, मध्य और अंत्य में बाँटती है; दोनों की एक ही नाड़ी होने पर शून्य अंक मिलते हैं, जिसे परंपरागत रूप से स्वास्थ्य और संतान से जोड़ा जाता है।" }
+
+PORUTHAMS:
+  DINA: { source: unverified, status: draft, en: "Dina: counted from the bride's nakshatra to the groom's; linked to day-to-day health and harmony.", hi: "दिन: वधू के नक्षत्र से वर के नक्षत्र तक गिनती; दैनिक स्वास्थ्य और सामंजस्य से जुड़ा।" }
+  GANA: { source: unverified, status: draft, en: "Gana: compares basic nature (Deva, Manushya, Rakshasa).", hi: "गण: मूल स्वभाव (देव, मनुष्य, राक्षस) की तुलना।" }
+  MAHENDRA: { source: unverified, status: draft, en: "Mahendra: linked to prosperity and children.", hi: "महेंद्र: समृद्धि और संतान से जुड़ा।" }
+  STREE_DEERGHA: { source: unverified, status: draft, en: "Stree Deergha: the groom's nakshatra should be well beyond the bride's; linked to the bride's well-being.", hi: "स्त्री दीर्घ: वर का नक्षत्र वधू के नक्षत्र से काफ़ी आगे होना चाहिए; वधू की कुशलता से जुड़ा।" }
+  YONI: { source: unverified, status: draft, en: "Yoni: compares the nakshatra animals; linked to physical compatibility.", hi: "योनि: नक्षत्र पशुओं की तुलना; शारीरिक अनुकूलता से जुड़ी।" }
+  RASI: { source: unverified, status: draft, en: "Rasi: the distance between the Moon signs.", hi: "राशि: चंद्र राशियों के बीच की दूरी।" }
+  RASI_ADHIPATI: { source: unverified, status: draft, en: "Rasi Adhipati: friendship between the Moon sign lords.", hi: "राशि अधिपति: चंद्र राशि स्वामियों की मित्रता।" }
+  VASYA: { source: unverified, status: draft, en: "Vasya: mutual attraction between the Moon signs.", hi: "वश्य: चंद्र राशियों के बीच आपसी आकर्षण।" }
+  RAJJU: { source: unverified, status: draft, en: "Rajju: both nakshatras in the same Rajju group is traditionally considered a serious mismatch.", hi: "रज्जु: दोनों नक्षत्रों का एक ही रज्जु समूह में होना परंपरागत रूप से गंभीर दोष माना जाता है।" }
+  VEDHA: { source: unverified, status: draft, en: "Vedha: certain nakshatra pairs obstruct each other and are traditionally avoided.", hi: "वेध: कुछ नक्षत्र जोड़े एक-दूसरे को बाधित करते हैं और परंपरागत रूप से टाले जाते हैं।" }
+
+CANCELLATIONS:
+  NADI_SAME_RASI_DIFF_NAKSHATRA: { source: "Muhurta Chintamani, Vivaha Prakarana (commonly attributed; verse not checked)", status: draft, en: "Nadi dosha is cancelled when both Moons are in the same sign but in different nakshatras.", hi: "दोनों चंद्रमा एक ही राशि में पर अलग नक्षत्रों में हों तो नाड़ी दोष निरस्त होता है।" }
+  NADI_SAME_NAKSHATRA_DIFF_RASI: { source: "Muhurta Chintamani, Vivaha Prakarana (commonly attributed; verse not checked)", status: draft, en: "Nadi dosha is cancelled when both Moons are in the same nakshatra but in different signs.", hi: "दोनों चंद्रमा एक ही नक्षत्र में पर अलग राशियों में हों तो नाड़ी दोष निरस्त होता है।" }
+  NADI_SAME_NAKSHATRA_DIFF_PADA: { source: "Muhurta Chintamani, Vivaha Prakarana (commonly attributed; verse not checked)", status: draft, en: "Nadi dosha is cancelled when both Moons are in the same nakshatra but in different padas.", hi: "दोनों चंद्रमा एक ही नक्षत्र में पर अलग चरणों में हों तो नाड़ी दोष निरस्त होता है।" }
+  BHAKOOT_SAME_LORD: { source: "Muhurta Chintamani, Vivaha Prakarana (commonly attributed; verse not checked)", status: draft, en: "Bhakoot dosha is cancelled when both Moon signs have the same lord.", hi: "दोनों चंद्र राशियों का स्वामी एक ही हो तो भकूट दोष निरस्त होता है।" }
+  BHAKOOT_FRIENDLY_LORDS: { source: "Muhurta Chintamani, Vivaha Prakarana (commonly attributed; verse not checked)", status: draft, en: "Bhakoot dosha is cancelled when the two Moon sign lords are mutual friends.", hi: "दोनों चंद्र राशि स्वामी परस्पर मित्र हों तो भकूट दोष निरस्त होता है।" }
+  MANGLIK_BOTH: { source: "Commonly taught parihara; classical source not identified", status: draft, en: "Manglik dosha is cancelled when both partners are Manglik.", hi: "दोनों साथी मांगलिक हों तो मांगलिक दोष निरस्त होता है।" }

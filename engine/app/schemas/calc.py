@@ -89,6 +89,7 @@ class CalcRequest(BaseModel):
     lat: float = Field(ge=-90, le=90)
     lon: float = Field(ge=-180, le=180)
     config: CalcConfig = CalcConfig()
+    time_known: bool = Field(True, description="false: Lagna is left out of the Manglik check")
 
     @field_validator("datetime_utc")
     @classmethod
@@ -135,6 +136,27 @@ class BhavaChalit(BaseModel):
     sandhi: list[float] = Field(description="start of bhavas 1-12")
 
 
+ManglikHouses = Literal["STANDARD", "NARROW"]
+Severity = Literal["NONE", "LOW", "HIGH"]
+
+
+class ManglikReference(BaseModel):
+    reference: Literal["LAGNA", "MOON", "VENUS"]
+    house: int = Field(description="Mars' house counted by sign from the reference")
+    dosha: bool
+
+
+class ManglikOut(BaseModel):
+    houses: ManglikHouses = Field(description="STANDARD = 1,2,4,7,8,12; NARROW = 1,4,7,8,12")
+    references: list[ManglikReference]
+    mars_sign: int
+    mars_dignity: Literal["OWN", "EXALTED"] | None
+    raw_severity: Severity
+    severity: Severity = Field(description="after the Mars dignity reduction")
+    reduced: bool
+    is_manglik: bool
+
+
 class ChartResponse(BaseModel):
     engine_version: str
     ephemeris_version: str
@@ -145,6 +167,7 @@ class ChartResponse(BaseModel):
     grahas: list[GrahaPosition]
     houses: HousesOut
     bhava_chalit: BhavaChalit | None
+    manglik: list[ManglikOut] = Field(description="one entry per house set (spec A27)")
     warnings: list[str]
 
 

@@ -1,0 +1,34 @@
+{
+  "id": "panchang-001",
+  "description": "What this case covers, e.g. tithi ending soon after sunrise",
+  "source": {
+    "software": "Jagannatha Hora",
+    "version": "COPY FROM Help > About",
+    "recorded_on": "YYYY-MM-DD"
+  },
+  "jhora_settings": {
+    "ayanamsa": "COPY VERBATIM",
+    "sunrise_definition": "COPY VERBATIM"
+  },
+  "place": {
+    "name": "City, Country",
+    "lat": "DD N MM' SS\"",
+    "lon": "DDD E MM' SS\"",
+    "utc_offset": "+05:30"
+  },
+  "date_local": "YYYY-MM-DD",
+  "config": {
+    "preset": "CUSTOM",
+    "ayanamsha": "LAHIRI",
+    "sunrise": "UPPER_LIMB_REFRACTION"
+  },
+  "expected": {
+    "sunrise": "HH:MM:SS",
+    "sunset": "HH:MM:SS",
+    "vara": "WEDNESDAY",
+    "tithi": [{ "number": 24, "end": "YYYY-MM-DD HH:MM:SS" }],
+    "nakshatra": [{ "number": 12, "end": "YYYY-MM-DD HH:MM:SS" }],
+    "yoga": [{ "number": 2, "end": "YYYY-MM-DD HH:MM:SS" }],
+    "karana": [{ "name": "GARA", "end": "YYYY-MM-DD HH:MM:SS" }]
+  }
+}

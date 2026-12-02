@@ -1,0 +1,14 @@
+# jyotrix-rules: doshas. Spec A27 (Manglik).
+# DRAFT written by Claude as plain-language summaries of commonly taught meanings.
+# Every entry is source: unverified, status: draft. TODO(astro-verify): an astrologer must
+# review, cite and approve before launch. Kaal Sarp is not covered yet (spec §5: may be TODO).
+meta:
+  status: draft
+  source: unverified
+
+MANGLIK:
+  ABOUT: { source: unverified, status: draft, en: "Manglik (Kuja) dosha is traditionally seen when Mars occupies certain houses from the Lagna, the Moon or Venus. It is usually weighed in marriage matching.", hi: "मांगलिक (कुज) दोष परंपरागत रूप से तब माना जाता है जब मंगल लग्न, चंद्रमा या शुक्र से कुछ विशेष भावों में हो। विवाह मिलान में इसका विचार किया जाता है।" }
+  NONE: { source: unverified, status: draft, en: "No Manglik dosha by the rules in use.", hi: "प्रयुक्त नियमों के अनुसार मांगलिक दोष नहीं है।" }
+  LOW: { source: unverified, status: draft, en: "Mild Manglik dosha: Mars is in a Manglik house from one reference point.", hi: "हल्का मांगलिक दोष: मंगल एक संदर्भ बिंदु से मांगलिक भाव में है।" }
+  HIGH: { source: unverified, status: draft, en: "Strong Manglik dosha: Mars is in a Manglik house from two or more reference points.", hi: "प्रबल मांगलिक दोष: मंगल दो या अधिक संदर्भ बिंदुओं से मांगलिक भाव में है।" }
+  REDUCED: { source: unverified, status: draft, en: "Mars is in its own sign or exalted, which is traditionally said to lessen the dosha.", hi: "मंगल स्वराशि या उच्च राशि में है, जिससे परंपरागत रूप से दोष कम माना जाता है।" }

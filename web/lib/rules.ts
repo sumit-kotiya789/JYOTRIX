@@ -17,6 +17,8 @@ function load(file: string): Table {
 // Read once at module scope (static files; Cache Components treats this as build-time data).
 export const PLANETS_IN_HOUSES = load("planets-in-houses.yaml");
 export const PLANETS_IN_SIGNS = load("planets-in-signs.yaml");
+export const MATCHING = load("matching.yaml"); // KOOTAS, PORUTHAMS, CANCELLATIONS
+export const DOSHAS = load("doshas.yaml"); // MANGLIK
 
 export const ruleText = (rule: Rule | undefined, locale: string) =>
   rule ? (locale === "hi" ? rule.hi : rule.en) : null;

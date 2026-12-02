@@ -85,3 +85,50 @@ Cover the edge cases from the spec. One chart can cover several.
 11. High latitude with Placidus (e.g. Tromsø, ~69.6° N): note what JHora does
 12. KP: KP ayanamsa + Placidus
 13. Sripati bhavas with madhya and sandhi copied (verifies the TODO above)
+
+## 7. Panchang cases (M3)
+
+One JSON file per day and place in `engine/tests/golden/panchang/`, copied from `_TEMPLATE.json` there. Tolerance: ±1 minute for every time.
+
+| JSON field | What to copy |
+|---|---|
+| `jhora_settings` | Ayanamsa and sunrise definition, word for word |
+| `place.lat`, `place.lon`, `place.utc_offset` | As JHora used them, including DST |
+| `date_local` | The date shown in JHora's Panchang, `YYYY-MM-DD` |
+| `expected.sunrise`, `expected.sunset` | Local `HH:MM:SS` |
+| `expected.vara` | Weekday in English, e.g. `WEDNESDAY` |
+| `expected.tithi` | Each tithi JHora lists for that day, with its end time: `{"number": N, "end": "YYYY-MM-DD HH:MM:SS"}` (local) |
+| `expected.nakshatra`, `expected.yoga` | Same, numbered as below |
+| `expected.karana` | `{"name": "BAVA", "end": "..."}` with names `BAVA BALAVA KAULAVA TAITILA GARA VANIJA VISHTI SHAKUNI CHATUSHPADA NAGA KIMSTUGHNA` |
+
+Set `config.sunrise` from JHora's sunrise definition: `UPPER_LIMB_REFRACTION`, `UPPER_LIMB_NO_REFRACTION`, `CENTER_REFRACTION` or `CENTER_NO_REFRACTION`.
+
+Numbers:
+- **Tithi:** 1–15 Shukla Pratipada … Purnima, 16–30 Krishna Pratipada … Amavasya.
+- **Nakshatra:** 1 Ashwini … 27 Revati.
+- **Yoga:** 1 Vishkambha, 2 Priti, 3 Ayushman, 4 Saubhagya, 5 Shobhana, 6 Atiganda, 7 Sukarma, 8 Dhriti, 9 Shula, 10 Ganda, 11 Vriddhi, 12 Dhruva, 13 Vyaghata, 14 Harshana, 15 Vajra, 16 Siddhi, 17 Vyatipata, 18 Variyan, 19 Parigha, 20 Shiva, 21 Siddha, 22 Sadhya, 23 Shubha, 24 Shukla, 25 Brahma, 26 Indra, 27 Vaidhriti.
+
+Good cases: a tithi ending within minutes of sunrise, a day with two tithis ending (kshaya), a DST date, a southern hemisphere place, and each sunrise definition JHora offers.
+
+Run: `cd engine && uv run pytest tests/test_golden_m3.py -v`
+
+## 8. Matching cases (M3)
+
+One JSON file per couple in `engine/tests/golden/matching/`, copied from `_TEMPLATE.json` there. Both births go in `groom` and `bride` exactly like `birth` in section 2. Points must match exactly.
+
+| JSON field | What to copy |
+|---|---|
+| `jhora_settings.compatibility_options` | Any compatibility options JHora shows, word for word |
+| `expected.ashtakoota` | Points per koota from JHora's compatibility table (raw, before any cancellation): `VARNA VASHYA TARA YONI GRAHA_MAITRI GANA BHAKOOT NADI` |
+| `expected.ashtakoota_total` | JHora's total |
+| `expected.dashakoota` (optional) | Per porutham `MATCH`, `PARTIAL` or `NO`: `DINA GANA MAHENDRA STREE_DEERGHA YONI RASI RASI_ADHIPATI VASYA RAJJU VEDHA`. Leave out what JHora does not show. |
+
+If JHora shows an adjusted score or cancellations, add them in `description`; I will add fields for them.
+
+Good cases (every Ashtakoota and Dashakoota table is a draft until these pass):
+1. Same nakshatra, different pada (Nadi dosha and its cancellation)
+2. Same sign, different nakshatra
+3. Moon signs 6/8, 2/12 and 5/9 apart (Bhakoot)
+4. Sagittarius or Capricorn Moon in each half (Vashya split at 15°)
+5. One case per Gana pair (Deva, Manushya, Rakshasa)
+6. Several random couples to cover the Yoni and Graha Maitri tables

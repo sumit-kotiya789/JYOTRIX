@@ -33,7 +33,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await rootLocale();
   if (!hasLocale(routing.locales, locale)) notFound();
-  const { auth, kundali, astro } = await getMessages();
+  const { auth, kundali, astro, panchang: p } = await getMessages();
+  // Client components only get what they use (PanchangForm: place, date, show).
+  const panchang = { place: p.place, date: p.date, show: p.show };
   return (
     <html lang={locale} data-theme={DEFAULT_THEME} data-mode={DEFAULT_MODE} className={fonts} suppressHydrationWarning>
       <head>
@@ -41,7 +43,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
         <style dangerouslySetInnerHTML={{ __html: themeCss }} />
       </head>
       <body className="font-sans antialiased">
-        <NextIntlClientProvider messages={{ auth, kundali, astro }}>
+        <NextIntlClientProvider messages={{ auth, kundali, astro, panchang }}>
           <AppShell>{children}</AppShell>
         </NextIntlClientProvider>
       </body>

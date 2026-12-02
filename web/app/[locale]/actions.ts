@@ -5,6 +5,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { EngineError } from "@/lib/engine-client";
 import { createKundali, kundaliInput } from "@/lib/kundali";
+import { prefsFromForm, runMatch, SYSTEMS } from "@/lib/matching";
 import { getSession } from "@/lib/session";
 import { MODES, THEMES } from "@/lib/themes";
 
@@ -36,5 +37,45 @@ export async function saveKundali(locale: string, _prev: FormState, form: FormDa
   } catch (e) {
     return { error: e instanceof EngineError ? "engine" : "save", fields: raw };
   }
+  const role = raw.matchRole;
+  if (role === "groom" || role === "bride") {
+    const other = /^[a-z0-9]{1,40}$/.test(raw.matchOther ?? "") ? raw.matchOther : "";
+    const otherRole = role === "groom" ? "bride" : "groom";
+    redirect(`/${locale}/kundali/matching?${role}=${id}${other ? `&${otherRole}=${other}` : ""}`);
+  }
   redirect(`/${locale}/kundali/${id}`);
+}
+
+const matchInput = z
+  .object({ groom: z.string().min(1).max(40), bride: z.string().min(1).max(40), system: z.enum(SYSTEMS) })
+  .refine((v) => v.groom !== v.bride);
+
+export async function matchAction(locale: string, form: FormData) {
+  const session = await getSession();
+  if (!session) redirect(`/${locale}/login?next=/kundali/matching`);
+  const parsed = matchInput.safeParse(Object.fromEntries(form));
+  if (!parsed.success) redirect(`/${locale}/kundali/matching?error=pick`);
+  const { groom, bride, system } = parsed.data;
+  let id: string;
+  try {
+    id = (await runMatch(session.user.id, groom, bride, system)).id;
+  } catch (e) {
+    redirect(`/${locale}/kundali/matching?error=${e instanceof EngineError ? "engine" : "pick"}`);
+  }
+  redirect(`/${locale}/kundali/matching/${id}`);
+}
+
+export async function saveMatchingPrefs(locale: string, form: FormData) {
+  const session = await getSession();
+  if (!session) redirect(`/${locale}/login?next=/kundali/matching`);
+  await db.user.update({ where: { id: session.user.id }, data: { matchingPrefs: prefsFromForm(form) } });
+  redirect(`/${locale}/kundali/matching?saved=1`);
+}
+
+export async function saveDefaultPlace(locale: string, form: FormData) {
+  const session = await getSession();
+  const place = z.coerce.number().int().positive().safeParse(form.get("place"));
+  if (!session || !place.success) return;
+  await db.user.update({ where: { id: session.user.id }, data: { defaultPlaceId: place.data } });
+  redirect(`/${locale}/panchang?place=${place.data}&date=${String(form.get("date") ?? "")}`);
 }

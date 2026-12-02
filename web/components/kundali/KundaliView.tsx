@@ -1,5 +1,6 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { ChartPanel } from "@/components/charts/ChartPanel";
+import { ManglikSummary } from "@/components/ManglikSummary";
 import { NorthChart, SouthChart } from "@/components/charts/KundaliCharts";
 import { Link } from "@/i18n/navigation";
 import type { DashaPeriod } from "@/lib/engine-client";
@@ -7,15 +8,19 @@ import type { getKundali } from "@/lib/kundali";
 import { dateOnly, timeOnly } from "@/lib/kundali";
 import { chartPlacements, currentPeriods, formatDms, moonUncertainty, type AstroLabels } from "@/lib/kundali-view";
 import { placeLabel } from "@/lib/places";
-import { PLANETS_IN_HOUSES, PLANETS_IN_SIGNS, ruleText } from "@/lib/rules";
+import type { MatchingPrefs } from "@/lib/matching";
+import { DOSHAS, PLANETS_IN_HOUSES, PLANETS_IN_SIGNS, ruleText } from "@/lib/rules";
 import { formatOffset, needsHistoricIndiaWarning } from "@/lib/tz";
 
 type Kundali = NonNullable<Awaited<ReturnType<typeof getKundali>>>;
 
-export async function KundaliView({ k, chartStyle, now }: { k: Kundali; chartStyle: "north" | "south"; now: Date }) {
-  const [t, ta, locale, format] = await Promise.all([
+type Props = { k: Kundali; chartStyle: "north" | "south"; now: Date; manglikHouses: MatchingPrefs["manglikHouses"] };
+
+export async function KundaliView({ k, chartStyle, now, manglikHouses }: Props) {
+  const [t, ta, tm, locale, format] = await Promise.all([
     getTranslations("kundali"),
     getTranslations("astro"),
+    getTranslations("manglik"),
     getLocale(),
     getFormatter(),
   ]);
@@ -70,6 +75,8 @@ export async function KundaliView({ k, chartStyle, now }: { k: Kundali; chartSty
   };
 
   const current = currentPeriods(dasha.mahadashas, now);
+  // Charts saved before M3 carry no Manglik result; the section is then left out.
+  const manglik = chart.manglik?.find((m) => m.houses === manglikHouses);
   const latest = !record.supersededBy;
 
   return (
@@ -231,6 +238,24 @@ export async function KundaliView({ k, chartStyle, now }: { k: Kundali; chartSty
           </section>
         </div>
       </div>
+
+      {manglik && (
+        <section className="card p-5" data-testid="manglik">
+          <h2 className="text-xl">{tm("title")}</h2>
+          <p className="mb-3 text-xs text-muted">{t("draftNote")}</p>
+          <div className="grid gap-4 md:grid-cols-2">
+            <ManglikSummary m={manglik} />
+            <div className="space-y-2 text-sm">
+              <p>{ruleText(DOSHAS.MANGLIK[manglik.severity], locale)}</p>
+              {manglik.reduced && <p>{ruleText(DOSHAS.MANGLIK.REDUCED, locale)}</p>}
+              <p className="text-muted">{ruleText(DOSHAS.MANGLIK.ABOUT, locale)}</p>
+              <Link href="/kundali/matching#settings" className="text-accent underline">
+                {tm("settingsLink")}
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="card p-5" data-testid="explanations">
         <h2 className="text-xl">{t("explanations")}</h2>

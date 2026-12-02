@@ -55,10 +55,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/panchang": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Panchang */
+        post: operations["panchang_v1_panchang_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/matching": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Matching */
+        post: operations["matching_v1_matching_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AshtakootaOut */
+        AshtakootaOut: {
+            /** Kootas */
+            kootas: components["schemas"]["KootaOut"][];
+            /** Total */
+            total: number;
+            /** Adjusted Total */
+            adjusted_total: number;
+            /** Max Total */
+            max_total: number;
+        };
         /**
          * Ayanamsha
          * @enum {string}
@@ -121,6 +166,32 @@ export interface components {
              *     }
              */
             config: components["schemas"]["CalcConfig"];
+            /**
+             * Time Known
+             * @description false: Lagna is left out of the Manglik check
+             * @default true
+             */
+            time_known: boolean;
+        };
+        /** CancellationOut */
+        CancellationOut: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "NADI_SAME_RASI_DIFF_NAKSHATRA" | "NADI_SAME_NAKSHATRA_DIFF_RASI" | "NADI_SAME_NAKSHATRA_DIFF_PADA" | "BHAKOOT_SAME_LORD" | "BHAKOOT_FRIENDLY_LORDS" | "MANGLIK_BOTH";
+            /** Enabled */
+            enabled: boolean;
+            /**
+             * Applies
+             * @description the rule's condition holds
+             */
+            applies: boolean;
+            /**
+             * Effective
+             * @description enabled, applies, and its dosha is present
+             */
+            effective: boolean;
         };
         /** ChartResponse */
         ChartResponse: {
@@ -138,6 +209,11 @@ export interface components {
             grahas: components["schemas"]["GrahaPosition"][];
             houses: components["schemas"]["HousesOut"];
             bhava_chalit: components["schemas"]["BhavaChalit"] | null;
+            /**
+             * Manglik
+             * @description one entry per house set (spec A27)
+             */
+            manglik: components["schemas"]["ManglikOut"][];
             /** Warnings */
             warnings: string[];
         };
@@ -182,6 +258,30 @@ export interface components {
             balance_years: number;
             /** Mahadashas */
             mahadashas: components["schemas"]["DashaPeriod"][];
+        };
+        /** DashakootaOut */
+        DashakootaOut: {
+            /** Poruthams */
+            poruthams: components["schemas"]["PoruthamOut"][];
+            /** Matches */
+            matches: number;
+            /** Partial */
+            partial: number;
+        };
+        /** ElementSpan */
+        ElementSpan: {
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /**
+             * End
+             * Format: date-time
+             */
+            end: string;
+            /** Number */
+            number: number;
         };
         /** GrahaPosition */
         GrahaPosition: {
@@ -269,11 +369,319 @@ export interface components {
             /** Mc */
             mc: number;
         };
+        /** Interval */
+        Interval: {
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /**
+             * End
+             * Format: date-time
+             */
+            end: string;
+        };
+        /** KaranaSpan */
+        KaranaSpan: {
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /**
+             * End
+             * Format: date-time
+             */
+            end: string;
+            /** Number */
+            number: number;
+            /**
+             * Type
+             * @description 1 Bava, 2 Balava, 3 Kaulava, 4 Taitila, 5 Gara, 6 Vanija, 7 Vishti, 8 Shakuni, 9 Chatushpada, 10 Naga, 11 Kimstughna
+             */
+            type: number;
+        };
+        /** KootaOut */
+        KootaOut: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "VARNA" | "VASHYA" | "TARA" | "YONI" | "GRAHA_MAITRI" | "GANA" | "BHAKOOT" | "NADI";
+            /** Max Points */
+            max_points: number;
+            /** Points */
+            points: number;
+            /** Adjusted Points */
+            adjusted_points: number;
+            /**
+             * Groom
+             * @description group, count or lord behind the score
+             */
+            groom: number | string;
+            /** Bride */
+            bride: number | string;
+            /** Cancelled By */
+            cancelled_by: ("NADI_SAME_RASI_DIFF_NAKSHATRA" | "NADI_SAME_NAKSHATRA_DIFF_RASI" | "NADI_SAME_NAKSHATRA_DIFF_PADA" | "BHAKOOT_SAME_LORD" | "BHAKOOT_FRIENDLY_LORDS" | "MANGLIK_BOTH")[];
+        };
+        /** ManglikMatchOut */
+        ManglikMatchOut: {
+            groom: components["schemas"]["ManglikOut"];
+            bride: components["schemas"]["ManglikOut"];
+            /**
+             * Dosha
+             * @description Manglik mismatch remains after cancellations
+             */
+            dosha: boolean;
+        };
+        /** ManglikOut */
+        ManglikOut: {
+            /**
+             * Houses
+             * @description STANDARD = 1,2,4,7,8,12; NARROW = 1,4,7,8,12
+             * @enum {string}
+             */
+            houses: "STANDARD" | "NARROW";
+            /** References */
+            references: components["schemas"]["ManglikReference"][];
+            /** Mars Sign */
+            mars_sign: number;
+            /** Mars Dignity */
+            mars_dignity: ("OWN" | "EXALTED") | null;
+            /**
+             * Raw Severity
+             * @enum {string}
+             */
+            raw_severity: "NONE" | "LOW" | "HIGH";
+            /**
+             * Severity
+             * @description after the Mars dignity reduction
+             * @enum {string}
+             */
+            severity: "NONE" | "LOW" | "HIGH";
+            /** Reduced */
+            reduced: boolean;
+            /** Is Manglik */
+            is_manglik: boolean;
+        };
+        /** ManglikReference */
+        ManglikReference: {
+            /**
+             * Reference
+             * @enum {string}
+             */
+            reference: "LAGNA" | "MOON" | "VENUS";
+            /**
+             * House
+             * @description Mars' house counted by sign from the reference
+             */
+            house: number;
+            /** Dosha */
+            dosha: boolean;
+        };
+        /** MatchingOptions */
+        MatchingOptions: {
+            /**
+             * System
+             * @default ASHTAKOOTA
+             * @enum {string}
+             */
+            system: "ASHTAKOOTA" | "DASHAKOOTA";
+            /**
+             * Manglik Houses
+             * @default STANDARD
+             * @enum {string}
+             */
+            manglik_houses: "STANDARD" | "NARROW";
+            /**
+             * Cancellations
+             * @description rule id -> enabled; rules left out are enabled
+             */
+            cancellations?: {
+                [key: string]: boolean;
+            };
+        };
+        /** MatchingRequest */
+        MatchingRequest: {
+            groom: components["schemas"]["Person"];
+            bride: components["schemas"]["Person"];
+            /**
+             * @default {
+             *       "preset": "PARASHARI",
+             *       "ayanamsha": "LAHIRI",
+             *       "house_system": "WHOLE_SIGN",
+             *       "node_type": "MEAN",
+             *       "bhava_chalit": true,
+             *       "dasha_year_days": 365.25,
+             *       "sunrise": "UPPER_LIMB_REFRACTION"
+             *     }
+             */
+            config: components["schemas"]["CalcConfig"];
+            /**
+             * @default {
+             *       "system": "ASHTAKOOTA",
+             *       "manglik_houses": "STANDARD",
+             *       "cancellations": {}
+             *     }
+             */
+            options: components["schemas"]["MatchingOptions"];
+        };
+        /** MatchingResponse */
+        MatchingResponse: {
+            /** Engine Version */
+            engine_version: string;
+            /** Ephemeris Version */
+            ephemeris_version: string;
+            config: components["schemas"]["CalcConfig"];
+            options: components["schemas"]["MatchingOptions"];
+            /**
+             * Rules Status
+             * @description scoring tables and cancellations await verification (A29)
+             * @default draft
+             * @constant
+             */
+            rules_status: "draft";
+            groom_moon: components["schemas"]["MoonOut"];
+            bride_moon: components["schemas"]["MoonOut"];
+            ashtakoota: components["schemas"]["AshtakootaOut"] | null;
+            dashakoota: components["schemas"]["DashakootaOut"] | null;
+            /** Cancellations */
+            cancellations: components["schemas"]["CancellationOut"][];
+            manglik: components["schemas"]["ManglikMatchOut"];
+        };
+        /** MoonOut */
+        MoonOut: {
+            /** Longitude */
+            longitude: number;
+            /** Sign */
+            sign: number;
+            /** Nakshatra */
+            nakshatra: number;
+            /** Pada */
+            pada: number;
+        };
         /**
          * NodeType
          * @enum {string}
          */
         NodeType: "MEAN" | "TRUE";
+        /** PanchangRequest */
+        PanchangRequest: {
+            /**
+             * Date
+             * Format: date
+             * @description local calendar date
+             */
+            date: string;
+            /**
+             * Utc Offset Seconds
+             * @description local clock offset from UTC on that date
+             */
+            utc_offset_seconds: number;
+            /** Lat */
+            lat: number;
+            /** Lon */
+            lon: number;
+            /**
+             * @default {
+             *       "preset": "PARASHARI",
+             *       "ayanamsha": "LAHIRI",
+             *       "house_system": "WHOLE_SIGN",
+             *       "node_type": "MEAN",
+             *       "bhava_chalit": true,
+             *       "dasha_year_days": 365.25,
+             *       "sunrise": "UPPER_LIMB_REFRACTION"
+             *     }
+             */
+            config: components["schemas"]["CalcConfig"];
+        };
+        /** PanchangResponse */
+        PanchangResponse: {
+            /** Engine Version */
+            engine_version: string;
+            /** Ephemeris Version */
+            ephemeris_version: string;
+            config: components["schemas"]["CalcConfig"];
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /**
+             * Vara
+             * @description weekday at sunrise, 1 = Sunday .. 7 = Saturday
+             */
+            vara: number;
+            /**
+             * Sunrise
+             * Format: date-time
+             */
+            sunrise: string;
+            /**
+             * Sunset
+             * Format: date-time
+             */
+            sunset: string;
+            /**
+             * Next Sunrise
+             * Format: date-time
+             */
+            next_sunrise: string;
+            /**
+             * Moonrise
+             * @description None when the Moon does not rise that date
+             */
+            moonrise: string | null;
+            /** Moonset */
+            moonset: string | null;
+            /**
+             * Ayanamsha Value
+             * @description at sunrise
+             */
+            ayanamsha_value: number;
+            /**
+             * Tithi
+             * @description 1-15 Shukla, 16-30 Krishna; every tithi current between sunrise and next
+             */
+            tithi: components["schemas"]["ElementSpan"][];
+            /**
+             * Nakshatra
+             * @description Moon's nakshatra, 1 = Ashwini
+             */
+            nakshatra: components["schemas"]["ElementSpan"][];
+            /**
+             * Yoga
+             * @description 1 = Vishkambha .. 27 = Vaidhriti
+             */
+            yoga: components["schemas"]["ElementSpan"][];
+            /**
+             * Karana
+             * @description number 1..60 within the lunar month
+             */
+            karana: components["schemas"]["KaranaSpan"][];
+            rahu_kaal: components["schemas"]["Interval"];
+            yamaganda: components["schemas"]["Interval"];
+            gulika_kaal: components["schemas"]["Interval"];
+            abhijit: components["schemas"]["Interval"];
+        };
+        /** Person */
+        Person: {
+            /**
+             * Datetime Utc
+             * Format: date-time
+             */
+            datetime_utc: string;
+            /** Lat */
+            lat: number;
+            /** Lon */
+            lon: number;
+            /**
+             * Time Known
+             * @default true
+             */
+            time_known: boolean;
+        };
         /** Point */
         Point: {
             /** Longitude */
@@ -301,6 +709,23 @@ export interface components {
             d9_sign: number;
             /** House */
             house: number;
+        };
+        /** PoruthamOut */
+        PoruthamOut: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "DINA" | "GANA" | "MAHENDRA" | "STREE_DEERGHA" | "YONI" | "RASI" | "RASI_ADHIPATI" | "VASYA" | "RAJJU" | "VEDHA";
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "MATCH" | "PARTIAL" | "NO";
+            /** Groom */
+            groom: number | string;
+            /** Bride */
+            bride: number | string;
         };
         /**
          * Preset
@@ -416,6 +841,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DashaResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    panchang_v1_panchang_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PanchangRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PanchangResponse"];
+                };
+            };
+            /** @description invalid input or no sunrise */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    matching_v1_matching_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MatchingRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchingResponse"];
                 };
             };
             /** @description Validation Error */

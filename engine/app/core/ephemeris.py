@@ -144,6 +144,11 @@ def house_cusps(
     return [c % 360.0 for c in cusps[:12]], ascmc[0] % 360.0, ascmc[1] % 360.0
 
 
+def body(jd_ut: float, name: str) -> Body:
+    """One of Sun..Saturn. Call inside `sidereal()`."""
+    return _calc(jd_ut, PLANET_IDS[name], name)
+
+
 # Rise/set flags for the configurable Hindu sunrise definition (used by Panchang, M3).
 SUNRISE_FLAGS = {
     "UPPER_LIMB_REFRACTION": 0,
@@ -151,3 +156,16 @@ SUNRISE_FLAGS = {
     "CENTER_REFRACTION": swe.BIT_DISC_CENTER,
     "CENTER_NO_REFRACTION": swe.BIT_DISC_CENTER | swe.BIT_NO_REFRACTION,
 }
+
+
+def rise_set(
+    jd_ut: float, lat: float, lon: float, name: str, event: str, sunrise: str
+) -> float | None:
+    """First rising (`event="RISE"`) or setting (`"SET"`) of Sun/Moon after jd_ut, or None when
+    the body stays above/below the horizon (polar day/night). Call inside `sidereal()`.
+    Pressure 0 lets Swiss Ephemeris use its standard atmosphere."""
+    rsmi = (swe.CALC_RISE if event == "RISE" else swe.CALC_SET) | SUNRISE_FLAGS[sunrise]
+    res, tret = swe.rise_trans(
+        jd_ut, PLANET_IDS[name], rsmi, (lon, lat, 0.0), 0.0, 0.0, swe.FLG_SWIEPH
+    )
+    return None if res == -2 else float(tret[0])

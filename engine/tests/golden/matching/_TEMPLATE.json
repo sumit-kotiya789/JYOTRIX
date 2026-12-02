@@ -1,0 +1,56 @@
+{
+  "id": "matching-001",
+  "description": "What this case covers, e.g. same nakshatra different pada (Nadi)",
+  "source": {
+    "software": "Jagannatha Hora",
+    "version": "COPY FROM Help > About",
+    "recorded_on": "YYYY-MM-DD"
+  },
+  "jhora_settings": {
+    "ayanamsa": "COPY VERBATIM",
+    "nodes": "COPY VERBATIM (mean / true)",
+    "compatibility_options": "COPY VERBATIM"
+  },
+  "groom": {
+    "date_local": "YYYY-MM-DD",
+    "time_local": "HH:MM:SS",
+    "utc_offset": "+05:30",
+    "place": "City, Country",
+    "lat": "DD N MM' SS\"",
+    "lon": "DDD E MM' SS\""
+  },
+  "bride": {
+    "date_local": "YYYY-MM-DD",
+    "time_local": "HH:MM:SS",
+    "utc_offset": "+05:30",
+    "place": "City, Country",
+    "lat": "DD N MM' SS\"",
+    "lon": "DDD E MM' SS\""
+  },
+  "config": { "preset": "CUSTOM", "ayanamsha": "LAHIRI", "node_type": "MEAN" },
+  "expected": {
+    "ashtakoota": {
+      "VARNA": 0,
+      "VASHYA": 0,
+      "TARA": 0,
+      "YONI": 0,
+      "GRAHA_MAITRI": 0,
+      "GANA": 0,
+      "BHAKOOT": 0,
+      "NADI": 0
+    },
+    "ashtakoota_total": 0,
+    "dashakoota": {
+      "DINA": "MATCH | PARTIAL | NO",
+      "GANA": "",
+      "MAHENDRA": "",
+      "STREE_DEERGHA": "",
+      "YONI": "",
+      "RASI": "",
+      "RASI_ADHIPATI": "",
+      "VASYA": "",
+      "RAJJU": "",
+      "VEDHA": ""
+    }
+  }
+}
