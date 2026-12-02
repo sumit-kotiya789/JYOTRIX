@@ -81,6 +81,7 @@ export function LoginForm({ next, notice }: { next: string; notice?: string }) {
       email: String(f.get("email")),
       password: String(f.get("password")),
     });
+    if (error?.code === "ACCOUNT_DISABLED") return "disabled";
     if (error) return errorKey(error.status);
     // Apply the account's saved preferences, then reload so the shell reflects the session.
     const u = data.user as { locale?: string; theme?: string; themeMode?: string };
@@ -242,22 +243,5 @@ export function ResetForm({ token }: { token: string | null }) {
         {pending ? t("working") : t("setPassword")}
       </button>
     </form>
-  );
-}
-
-export function SignOutButton({ label }: { label: string }) {
-  const locale = useLocale();
-  return (
-    <button
-      type="button"
-      className="rounded-full px-3 py-2 text-sm text-muted hover:text-accent"
-      onClick={async () => {
-        await authClient.signOut();
-        // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload: session changes shell, theme cookies and locale
-        window.location.assign(`/${locale}`);
-      }}
-    >
-      {label}
-    </button>
   );
 }

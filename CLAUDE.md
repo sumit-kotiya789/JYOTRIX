@@ -17,7 +17,8 @@ Spec: [docs/SPEC.md](docs/SPEC.md). **Amendments table at its top overrides the 
 - `npm run db:start` / `db:stop` / `db:status` — local Postgres cluster
 - `npm run geo:import` — GeoNames places; `npm run mail` — Mailpit (also started by `npm run dev`)
 - `cd web && npx prisma migrate dev --name <x>` — new migration (PowerShell npm drops `--` args)
-- `cd web && node --env-file=../.env scripts/set-role.mjs <email> PANDIT` — make a Pandit (until the M5 admin panel)
+- `cd web && node --env-file=../.env scripts/set-role.mjs <email> ADMIN` — first admin (Pandits are then invited in /admin)
+- `cd web && npm run lighthouse` — Lighthouse on public pages (start a production server first)
 - After engine API changes: `cd engine && uv run python scripts/export_openapi.py`, then `cd web && npm run gen:engine`
 
 ## Next.js 16.4 notes

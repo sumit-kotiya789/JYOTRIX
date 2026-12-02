@@ -5,7 +5,6 @@ import { getEngineHealth } from "@/lib/engine-client";
 import { navItems, type Role } from "@/lib/modules";
 import { getSession } from "@/lib/session";
 import { THEMES } from "@/lib/themes";
-import { SignOutButton } from "./auth/AuthForms";
 import { NavList, type NavEntry } from "./NavList";
 import { ThemeControls } from "./ThemeControls";
 import { Wordmark } from "./Wordmark";
@@ -36,7 +35,7 @@ function Nav({ variant, guest }: { variant: "bottom" | "rail" | "sidebar"; guest
 }
 
 async function Account() {
-  const [session, t] = await Promise.all([getSession(), getTranslations("auth")]);
+  const [session, t, locale] = await Promise.all([getSession(), getTranslations("auth"), getLocale()]);
   if (!session)
     return (
       <Link href="/login" className="rounded-full px-3 py-2 text-sm text-accent hover:bg-accent/12">
@@ -48,7 +47,10 @@ async function Account() {
       <span className="hidden max-w-32 truncate text-sm text-muted md:inline" title={session.user.email}>
         {session.user.name}
       </span>
-      <SignOutButton label={t("signOut")} />
+      <form method="post" action="/api/sign-out">
+        <input type="hidden" name="locale" value={locale} />
+        <button className="rounded-full px-3 py-2 text-sm text-muted hover:text-accent">{t("signOut")}</button>
+      </form>
     </span>
   );
 }
@@ -79,8 +81,9 @@ export async function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-card/60 px-4 py-6 xl:flex print:hidden">
-        <Link href="/" aria-label={t("a11y.home")} className="px-2">
+        <Link href="/" className="px-2">
           <Wordmark size="sm" latin={latin} />
+          <span className="sr-only">{t("a11y.home")}</span>
         </Link>
         <nav aria-label={t("nav.label")} className="mt-8">
           <Nav guest={items} variant="sidebar" />
@@ -95,8 +98,9 @@ export async function AppShell({ children }: { children: ReactNode }) {
 
       <div className="flex min-h-dvh flex-col pb-20 md:pb-0 md:pl-20 xl:pl-64 print:min-h-0 print:p-0">
         <header className="sticky top-0 z-30 flex h-16 print:hidden items-center justify-between border-b border-line bg-bg/85 px-3 backdrop-blur md:px-6">
-          <Link href="/" aria-label={t("a11y.home")} className="xl:invisible">
+          <Link href="/" className="xl:invisible">
             <Wordmark size="sm" latin={latin} />
+            <span className="sr-only">{t("a11y.home")}</span>
           </Link>
           <div className="flex items-center gap-1">
             <Suspense fallback={null}>

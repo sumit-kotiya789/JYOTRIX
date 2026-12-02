@@ -137,7 +137,7 @@ export async function KundaliView({ k, chartStyle, now, manglikHouses }: Props) 
         <div className="space-y-6">
           <section className="card p-4">
             <h2 className="mb-3 text-xl">{t("planets")}</h2>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("planets")}>
               <table className="w-full text-sm" data-testid="planet-table">
                 <thead className="text-left text-muted">
                   <tr>

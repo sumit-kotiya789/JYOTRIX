@@ -18,7 +18,8 @@
     "panchang": "Panchang",
     "matching": "Matching",
     "saved": "Saved",
-    "clients": "Clients"
+    "clients": "Clients",
+    "admin": "Admin"
   },
   "home": {
     "modules": "Modules"
@@ -182,7 +183,8 @@
       "tooMany": "Too many attempts. Try again in 15 minutes.",
       "exists": "An account with this email already exists.",
       "weak": "Password must be 10–128 characters.",
-      "badLink": "This link is invalid or has expired. Request a new one."
+      "badLink": "This link is invalid or has expired. Request a new one.",
+      "disabled": "This account is disabled. Contact the administrator."
     }
   },
   "kundali": {
@@ -652,7 +654,64 @@
       "cusp": "Cusp ({system})",
       "madhya": "Bhava madhya",
       "sandhi": "Bhava sandhi",
-      "mc": "MC"
+      "mc": "MC",
+      "grahasTable": "Graha positions",
+      "cuspsTable": "House cusps"
     }
+  },
+  "admin": {
+    "title": "Admin",
+    "manageUsers": "Users and Pandits",
+    "stats": {
+      "users": "Users",
+      "newUsers": "New in 7 days",
+      "pandits": "Pandits",
+      "admins": "Admins",
+      "disabled": "Disabled",
+      "kundalis": "Kundalis",
+      "charts": "Chart snapshots",
+      "matches": "Matches",
+      "clients": "Pandit clients"
+    },
+    "usersTitle": "Users and Pandits",
+    "done": {
+      "invited": "Pandit account created and invitation sent.",
+      "promoted": "Existing account is now a Pandit.",
+      "alreadyPandit": "This account is already a Pandit.",
+      "admin": "This account is an administrator; nothing changed.",
+      "resent": "Invitation sent again.",
+      "disabled": "Account disabled and signed out everywhere.",
+      "enabled": "Account enabled."
+    },
+    "status": {
+      "disabled": "Disabled",
+      "invited": "Invited",
+      "active": "Active",
+      "unverified": "Email not confirmed"
+    },
+    "enable": "Enable",
+    "disable": "Disable",
+    "resend": "Resend invite",
+    "search": "Search",
+    "searchHint": "Name or email",
+    "roleFilter": "Role",
+    "allRoles": "All roles",
+    "roles": {
+      "USER": "User",
+      "PANDIT": "Pandit",
+      "ADMIN": "Admin"
+    },
+    "noUsers": "No users match.",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "statusLabel": "Status",
+    "joined": "Joined",
+    "actions": "Actions",
+    "invite": "Add a Pandit",
+    "inviteNote": "New email: an account is created and the Pandit gets a link (valid 1 hour) to set a password. Existing account: promoted to Pandit.",
+    "invalid": "Enter a name and a valid email.",
+    "emailLanguage": "Email language",
+    "sendInvite": "Add Pandit"
   }
 }

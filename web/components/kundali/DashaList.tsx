@@ -17,8 +17,8 @@ export async function DashaList({ dasha, now, tzId }: { dasha: DashaResult; now:
       </p>
       {current.length > 0 && (
         <p className="mb-3 rounded-xl bg-accent/12 px-3 py-2 text-sm" data-testid="current-dasha">
-          <strong className="text-accent">{t("current")}:</strong> {current.map((p) => f.L.full(p.lord)).join(" / ")} ·{" "}
-          {t("end")} {f.fmtDate(current[current.length - 1].end)}
+          <strong className="font-semibold">{t("current")}:</strong> {current.map((p) => f.L.full(p.lord)).join(" / ")}{" "}
+          · {t("end")} {f.fmtDate(current[current.length - 1].end)}
         </p>
       )}
       <ul className="space-y-1 text-sm">

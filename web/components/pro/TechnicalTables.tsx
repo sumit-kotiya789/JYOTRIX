@@ -45,7 +45,7 @@ export async function TechnicalTables({
           ))}
         </ul>
       )}
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("grahasTable")}>
         <table className="w-full text-sm" data-testid="tech-grahas">
           <thead className="text-left text-muted">
             <tr>
@@ -83,7 +83,7 @@ export async function TechnicalTables({
         </table>
       </div>
       {!unknownTime && (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("cuspsTable")}>
           <table className="w-full text-sm" data-testid="tech-cusps">
             <thead className="text-left text-muted">
               <tr>

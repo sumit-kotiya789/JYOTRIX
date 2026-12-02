@@ -25,6 +25,8 @@ KARANA_TYPES = (
 )  # fmt: skip
 
 # 1-based part of the 8 day parts, indexed by vara (1 = Sunday .. 7 = Saturday).
+# TODO(astro-verify): commonly published weekday tables and the 8th-of-15 Abhijit rule;
+# confirm against JHora Panchang golden cases (tests/golden/panchang/).
 RAHU_KAAL_PART = {1: 8, 2: 2, 3: 7, 4: 5, 5: 6, 6: 4, 7: 3}
 YAMAGANDA_PART = {1: 5, 2: 4, 3: 3, 4: 2, 5: 1, 6: 7, 7: 6}
 GULIKA_PART = {1: 7, 2: 6, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1}

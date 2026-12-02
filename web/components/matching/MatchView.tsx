@@ -137,7 +137,7 @@ export async function MatchView({ m }: { m: Match }) {
               </span>
             </p>
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("ASHTAKOOTA")}>
             <table className="w-full text-sm">
               <thead className="text-left text-muted">
                 <tr>
@@ -187,7 +187,7 @@ export async function MatchView({ m }: { m: Match }) {
               <span className="block text-sm text-muted">{t("partialCount", { n: num(r.dashakoota.partial) })}</span>
             </p>
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("DASHAKOOTA")}>
             <table className="w-full text-sm">
               <thead className="text-left text-muted">
                 <tr>

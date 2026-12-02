@@ -95,6 +95,8 @@ model User {
 
   // admin plugin: "disabled" Pandit = banned (sign-in blocked, sessions revoked)
   role       Role      @default(USER)
+  // Set when an admin invites a Pandit (spec A34); cleared on the first sign-in.
+  invitedAt  DateTime?
   banned     Boolean?  @default(false)
   banReason  String?
   banExpires DateTime?

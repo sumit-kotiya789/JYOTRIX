@@ -39,15 +39,10 @@ type LocaleLinkProps = { locale: "en" | "hi"; className: string; label?: string;
 
 function LocaleLinkAt({ href, locale, className, label, children }: LocaleLinkProps & { href: string }) {
   return (
-    <Link
-      href={href}
-      locale={locale}
-      lang={locale}
-      aria-label={label}
-      className={className}
-      onClick={() => void savePrefs({ locale })}
-    >
+    <Link href={href} locale={locale} lang={locale} className={className} onClick={() => void savePrefs({ locale })}>
       {children}
+      {/* name = visible text + description, so it contains what is on screen (WCAG 2.5.3) */}
+      {label && <span className="sr-only"> ({label})</span>}
     </Link>
   );
 }

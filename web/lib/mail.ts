@@ -16,6 +16,18 @@ const TEXT = {
     },
     hi: { subject: "ज्योत्रिक्स ईमेल की पुष्टि करें", body: "अपना ईमेल पता पुष्ट करने के लिए यह लिंक खोलें:", button: "ईमेल पुष्ट करें" },
   },
+  invite: {
+    en: {
+      subject: "Your Jyotrix Pro account",
+      body: "An administrator created a Jyotrix Pro (Pandit) account for you. Open this link within 1 hour to set your password:",
+      button: "Set password",
+    },
+    hi: {
+      subject: "आपका ज्योत्रिक्स प्रो खाता",
+      body: "एक व्यवस्थापक ने आपके लिए ज्योत्रिक्स प्रो (पंडित) खाता बनाया है। पासवर्ड बनाने के लिए यह लिंक 1 घंटे के भीतर खोलें:",
+      button: "पासवर्ड बनाएँ",
+    },
+  },
   reset: {
     en: {
       subject: "Reset your Jyotrix password",

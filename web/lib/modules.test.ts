@@ -13,7 +13,8 @@ describe("i18n", () => {
   it("every module and nav item is translated", () => {
     const all = new Set(keys(en));
     for (const m of MODULES) expect(all).toContain(`modules.${m.id}.name`);
-    for (const i of [...navItems("USER"), ...navItems("PANDIT")]) expect(all).toContain(`nav.${i.id}`);
+    for (const i of [...navItems("USER"), ...navItems("PANDIT"), ...navItems("ADMIN")])
+      expect(all).toContain(`nav.${i.id}`);
   });
 });
 
@@ -23,5 +24,6 @@ describe("navigation", () => {
   });
   it("PANDIT tabs swap Matching for Clients", () => {
     expect(navItems("PANDIT").map((i) => i.id)).toEqual(["home", "kundali", "panchang", "clients", "saved"]);
+    expect(navItems("ADMIN").map((i) => i.id)).toEqual(["home", "kundali", "panchang", "clients", "admin"]);
   });
 });

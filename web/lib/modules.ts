@@ -6,6 +6,7 @@ import {
   Bookmark,
   HeartHandshake,
   ScrollText,
+  ShieldCheck,
   Sparkles,
   Telescope,
   Users,
@@ -35,14 +36,17 @@ const NAV = {
   matching: { href: "/kundali/matching", icon: HeartHandshake },
   clients: { href: "/pro/clients", icon: Users },
   saved: { href: "/kundali/saved", icon: Bookmark },
+  admin: { href: "/admin", icon: ShieldCheck },
 } satisfies Record<string, { href: string; icon: Icon }>;
 
 export type NavId = keyof typeof NAV;
 
 export function navItems(role: Role | null) {
   const ids: NavId[] =
-    role === "PANDIT"
-      ? ["home", "kundali", "panchang", "clients", "saved"]
-      : ["home", "kundali", "panchang", "matching", "saved"];
+    role === "ADMIN"
+      ? ["home", "kundali", "panchang", "clients", "admin"]
+      : role === "PANDIT"
+        ? ["home", "kundali", "panchang", "clients", "saved"]
+        : ["home", "kundali", "panchang", "matching", "saved"];
   return ids.map((id) => ({ id, ...NAV[id] }));
 }

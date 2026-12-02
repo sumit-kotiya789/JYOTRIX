@@ -99,7 +99,13 @@ export async function getChartWorkspace(userId: string, chartId: string) {
       notes: { orderBy: { createdAt: "desc" }, include: { author: { select: { name: true } } } },
       birthRecord: {
         include: {
-          client: { select: { id: true, name: true } },
+          client: {
+            select: {
+              id: true,
+              name: true,
+              notes: { orderBy: { createdAt: "asc" }, select: { id: true, body: true } },
+            },
+          },
           place: true,
           supersededBy: { select: { id: true } },
           charts: {

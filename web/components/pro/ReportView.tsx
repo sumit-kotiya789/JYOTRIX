@@ -215,9 +215,22 @@ export async function ReportView({
 
         {chart.notes.length > 0 && (
           <section className={section} data-testid="report-notes">
-            <h3 className="mb-2 text-lg">{t("notes")}</h3>
+            <h3 className="mb-2 text-lg">{t("chartNotes")}</h3>
             <ul className="space-y-2 text-sm">
               {[...chart.notes].reverse().map((n) => (
+                <li key={n.id} className="whitespace-pre-wrap">
+                  {n.body}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {record.client && record.client.notes.length > 0 && (
+          <section className={section} data-testid="report-client-notes">
+            <h3 className="mb-2 text-lg">{t("clientNotes")}</h3>
+            <ul className="space-y-2 text-sm">
+              {record.client.notes.map((n) => (
                 <li key={n.id} className="whitespace-pre-wrap">
                   {n.body}
                 </li>

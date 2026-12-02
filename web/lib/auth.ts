@@ -40,8 +40,11 @@ export const auth = betterAuth({
     resetPasswordTokenExpiresIn: 60 * 60,
     revokeSessionsOnPasswordReset: true,
     password: { hash: (password) => hash(password), verify: ({ hash: h, password }) => verify(h, password) },
-    sendResetPassword: async ({ user, url }) =>
-      sendAuthMail("reset", user.email, url, (user as { locale?: string }).locale),
+    // Invited Pandits (spec A34) get the same set-password link with invitation wording.
+    sendResetPassword: async ({ user, url }) => {
+      const row = await db.user.findUnique({ where: { id: user.id }, select: { invitedAt: true } });
+      await sendAuthMail(row?.invitedAt ? "invite" : "reset", user.email, url, (user as { locale?: string }).locale);
+    },
   },
   emailVerification: {
     sendOnSignUp: true,
@@ -75,9 +78,21 @@ export const auth = betterAuth({
   databaseHooks: {
     session: {
       create: {
+        // Disabled accounts (spec A34) get no session on any path; runs after the password check,
+        // so it never reveals account status to someone without the password.
+        before: async (session) => {
+          const user = await db.user.findUnique({ where: { id: session.userId }, select: { banned: true } });
+          if (user?.banned)
+            throw new APIError("FORBIDDEN", { message: "This account is disabled.", code: "ACCOUNT_DISABLED" });
+        },
         after: async (session) => {
-          const user = await db.user.findUnique({ where: { id: session.userId }, select: { email: true } });
-          if (user) await db.rateLimit.deleteMany({ where: { key: emailKey(user.email) } });
+          const user = await db.user.findUnique({
+            where: { id: session.userId },
+            select: { email: true, invitedAt: true },
+          });
+          if (!user) return;
+          await db.rateLimit.deleteMany({ where: { key: emailKey(user.email) } });
+          if (user.invitedAt) await db.user.update({ where: { id: session.userId }, data: { invitedAt: null } });
         },
       },
     },

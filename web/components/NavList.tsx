@@ -26,7 +26,7 @@ function NavLink({ item, variant, active }: { item: NavEntry; variant: Variant; 
     <Link
       href={item.href}
       aria-current={active ? "page" : undefined}
-      className={`${STYLES[variant].link} text-muted transition-colors hover:text-fg aria-[current=page]:bg-accent/12 aria-[current=page]:text-accent`}
+      className={`${STYLES[variant].link} text-muted transition-colors hover:text-fg aria-[current=page]:bg-accent aria-[current=page]:text-bg aria-[current=page]:hover:text-bg`}
     >
       {item.icon}
       <span>{item.label}</span>

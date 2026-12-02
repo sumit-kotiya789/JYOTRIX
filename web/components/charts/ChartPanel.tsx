@@ -26,7 +26,7 @@ export function ChartPanel({
     void savePrefs({ chartStyle: s });
   };
   const btn =
-    "rounded-full border border-line px-3 py-1 text-xs aria-pressed:border-accent aria-pressed:bg-accent/12 aria-pressed:text-accent";
+    "rounded-full border border-line px-3 py-1 text-xs aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-bg";
   return (
     <div data-style={style} data-deg={degrees ? "on" : "off"} className="chart-panel">
       <div className="mb-3 flex flex-wrap items-center gap-2">
