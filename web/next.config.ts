@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   output: "standalone",
+  // Server-only packages loaded from node_modules at runtime (PDF browser, SVG sanitizer).
+  serverExternalPackages: ["playwright-core", "isomorphic-dompurify", "jsdom"],
   turbopack: {
     rules: {
       "*.css": {

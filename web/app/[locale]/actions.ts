@@ -31,12 +31,17 @@ export async function saveKundali(locale: string, _prev: FormState, form: FormDa
   const raw = Object.fromEntries(form) as Record<string, string>;
   const parsed = kundaliInput.safeParse(raw);
   if (!parsed.success) return { error: `invalid.${String(parsed.error.issues[0].path[0] ?? "form")}`, fields: raw };
+  const clientId = raw.clientId || undefined; // Pandit adding a client's birth record
   let id: string;
+  let chartId: string;
   try {
-    id = (await createKundali(session.user.id, parsed.data)).id;
+    const record = await createKundali(session.user.id, parsed.data, clientId);
+    id = record.id;
+    chartId = record.charts[0].id;
   } catch (e) {
     return { error: e instanceof EngineError ? "engine" : "save", fields: raw };
   }
+  if (clientId) redirect(`/${locale}/pro/charts/${chartId}`);
   const role = raw.matchRole;
   if (role === "groom" || role === "bride") {
     const other = /^[a-z0-9]{1,40}$/.test(raw.matchOther ?? "") ? raw.matchOther : "";

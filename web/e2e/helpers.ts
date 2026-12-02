@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test";
+import { Client } from "pg";
 
 const MAILPIT = "http://localhost:8025/api/v1";
 export const PASSWORD = "correct-horse-battery";
@@ -24,7 +25,26 @@ export async function mailLink(to: string, pattern: RegExp): Promise<string> {
 /** Auth forms set data-ready once hydrated. */
 export const authReady = (page: Page) => page.locator('form[data-ready="true"]').waitFor({ timeout: 15_000 });
 
+/** Run SQL against the local dev database (e2e only). */
+export async function sql(text: string, values: unknown[] = []) {
+  try {
+    process.loadEnvFile("../.env");
+  } catch {}
+  const client = new Client({ connectionString: process.env.DATABASE_URL });
+  await client.connect();
+  try {
+    return (await client.query(text, values)).rows;
+  } finally {
+    await client.end();
+  }
+}
+
+/** Pandit accounts are created by an admin (M5); tests promote a fresh user directly. */
+export const makePandit = (email: string) => sql(`UPDATE users SET role = 'PANDIT' WHERE email = $1`, [email]);
+
 export async function signUpAndVerify(page: Page, locale = "en", tag = "user") {
+  // The suite signs up more users than the per-IP limit (10/h) allows; clear only that counter.
+  await sql(`DELETE FROM rate_limits WHERE key LIKE '%|/sign-up/email'`);
   const email = uniqueEmail(tag);
   await page.goto(`/${locale}/signup`);
   await authReady(page);

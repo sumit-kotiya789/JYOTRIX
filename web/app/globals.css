@@ -61,3 +61,24 @@
 .chart-panel[data-deg="off"] .deg {
   display: none;
 }
+
+/* Print and PDF (spec A31): light paper palette whatever the theme; app chrome is hidden
+   with print:hidden in AppShell. */
+@media print {
+  html[data-theme][data-mode] {
+    --bg: #ffffff;
+    --card: #ffffff;
+    --fg: #1b1410;
+    --muted: #5a4a40;
+    --accent: #7a2e14;
+    color-scheme: light;
+    background: #fff;
+  }
+  body {
+    background: #fff;
+  }
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+}

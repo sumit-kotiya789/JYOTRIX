@@ -1,12 +1,11 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { ChartPanel } from "@/components/charts/ChartPanel";
+import { ChartBlock } from "@/components/kundali/ChartBlock";
+import { DashaList } from "@/components/kundali/DashaList";
 import { ManglikSummary } from "@/components/ManglikSummary";
-import { NorthChart, SouthChart } from "@/components/charts/KundaliCharts";
 import { Link } from "@/i18n/navigation";
-import type { DashaPeriod } from "@/lib/engine-client";
 import type { getKundali } from "@/lib/kundali";
 import { dateOnly, timeOnly } from "@/lib/kundali";
-import { chartPlacements, currentPeriods, formatDms, moonUncertainty, type AstroLabels } from "@/lib/kundali-view";
+import { formatDms, moonUncertainty, type AstroLabels } from "@/lib/kundali-view";
 import { placeLabel } from "@/lib/places";
 import type { MatchingPrefs } from "@/lib/matching";
 import { DOSHAS, PLANETS_IN_HOUSES, PLANETS_IN_SIGNS, ruleText } from "@/lib/rules";
@@ -59,22 +58,10 @@ export async function KundaliView({ k, chartStyle, now, manglikHouses }: Props) 
   )
     warnings.push(t("historicWarning"));
 
-  const charts = (varga: "D1" | "D9") => {
-    const { bySign, lagnaSign } = chartPlacements(chart, varga, unknown, L);
-    const label = varga === "D1" ? (unknown ? `${t("d1")} · ${t("moonChart")}` : t("d1")) : t("d9");
-    const props = { itemsBySign: bySign, lagnaSign, lagnaMarked: !unknown, label };
-    return (
-      <ChartPanel
-        initialStyle={chartStyle}
-        showDegreeToggle={varga === "D1"}
-        labels={{ north: t("north"), south: t("south"), degrees: t("degrees") }}
-        north={<NorthChart {...props} signLabel={num} />}
-        south={<SouthChart {...props} signLabel={sign} />}
-      />
-    );
-  };
+  const charts = (varga: "D1" | "D9") => (
+    <ChartBlock chart={chart} varga={varga} unknownTime={unknown} chartStyle={chartStyle} tzId={record.tzId} />
+  );
 
-  const current = currentPeriods(dasha.mahadashas, now);
   // Charts saved before M3 carry no Manglik result; the section is then left out.
   const manglik = chart.manglik?.find((m) => m.houses === manglikHouses);
   const latest = !record.supersededBy;
@@ -104,6 +91,12 @@ export async function KundaliView({ k, chartStyle, now, manglikHouses }: Props) 
                 {t("edit")}
               </Link>
             )}
+            <Link
+              href={`/print/chart/${k.chart.id}`}
+              className="rounded-full border border-line px-3 py-1.5 hover:border-accent"
+            >
+              {t("print")}
+            </Link>
             <Link
               href={`/kundali/${record.id}/history`}
               className="rounded-full border border-line px-3 py-1.5 hover:border-accent"
@@ -196,45 +189,7 @@ export async function KundaliView({ k, chartStyle, now, manglikHouses }: Props) 
 
           <section className="card p-4" data-testid="dasha">
             <h2 className="mb-1 text-xl">{t("dasha")}</h2>
-            <p className="mb-3 text-xs text-muted">
-              {t("balance", {
-                years: num(Math.round(dasha.balance_years * 100) / 100),
-                lord: L.full(dasha.mahadashas[0].lord),
-              })}
-            </p>
-            {current.length > 0 && (
-              <p className="mb-3 rounded-xl bg-accent/12 px-3 py-2 text-sm" data-testid="current-dasha">
-                <strong className="text-accent">{t("current")}:</strong>{" "}
-                {current.map((p) => L.full(p.lord)).join(" / ")} · {t("end")} {fmtDate(current[current.length - 1].end)}
-              </p>
-            )}
-            <ul className="space-y-1 text-sm">
-              {dasha.mahadashas.map((md) => (
-                <li key={md.start}>
-                  <details open={md === current[0]}>
-                    <summary className="cursor-pointer rounded-lg px-2 py-1.5 hover:bg-accent/8">
-                      <span className="font-medium">{L.full(md.lord)}</span>{" "}
-                      <span className="text-muted">
-                        {fmtDate(md.start)} – {fmtDate(md.end)}
-                      </span>
-                    </summary>
-                    <ul className="ml-4 border-l border-line pl-3">
-                      {(md.sub ?? []).map((ad: DashaPeriod) => (
-                        <li
-                          key={ad.start}
-                          className={`flex justify-between gap-2 py-0.5 ${ad === current[1] ? "text-accent" : ""}`}
-                        >
-                          <span>
-                            {L.full(md.lord)} / {L.full(ad.lord)}
-                          </span>
-                          <span className="text-muted tabular-nums">{fmtDate(ad.start)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                </li>
-              ))}
-            </ul>
+            <DashaList dasha={dasha} now={now} tzId={record.tzId} />
           </section>
         </div>
       </div>

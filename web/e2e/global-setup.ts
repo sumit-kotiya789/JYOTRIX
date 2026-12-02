@@ -16,6 +16,10 @@ export default async function globalSetup() {
     `DELETE FROM charts WHERE "birthRecordId" IN (SELECT id FROM birth_records WHERE "ownerUserId" IN (${e2eUsers}))`,
   );
   await client.query(`DELETE FROM birth_records WHERE "ownerUserId" IN (${e2eUsers})`);
+  await client.query(`DELETE FROM clients WHERE "panditId" IN (${e2eUsers})`); // client_notes cascade
+  await client.query(
+    `DELETE FROM stored_files WHERE key IN (SELECT 'logos/' || "logoKey" FROM pandit_profiles WHERE "userId" IN (${e2eUsers}))`,
+  );
   await client.query(`DELETE FROM users WHERE email LIKE 'e2e-%@jyotrix.test'`); // sessions/accounts cascade
   await client.query("COMMIT");
   await client.end();

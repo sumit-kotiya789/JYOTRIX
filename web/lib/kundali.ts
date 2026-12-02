@@ -42,8 +42,54 @@ function resolveUtc(date: string, time: string, tzId: string, manual: number | n
   return localToUtc(date, time, tzId);
 }
 
-/** Validate, compute through the engine, and store a new BirthRecord (+ Chart snapshot). */
-export async function createKundali(userId: string, input: KundaliInput) {
+type BirthCalc = {
+  date: string; // local YYYY-MM-DD
+  tzId: string;
+  manualOffset: number | null;
+  lat: number;
+  lon: number;
+  unknownTime: boolean;
+};
+
+/** Engine chart + dasha for an instant; for unknown birth time also the Moon at both ends of
+ *  the local birth date (spec A24). */
+async function compute(b: BirthCalc, utc: Date, tzStatus: TzStatus, config: Partial<CalcConfig>) {
+  const req = {
+    datetime_utc: utc.toISOString(),
+    lat: b.lat,
+    lon: b.lon,
+    config: config as CalcConfig,
+    time_known: !b.unknownTime,
+  };
+  const [chart, dasha] = await Promise.all([engineChart(req), engineDasha(req)]);
+  const result: KundaliResult = { chart, dasha, tzStatus };
+  if (b.unknownTime) {
+    const moonAt = async (t: string): Promise<MoonAt> => {
+      const { utc: u } = resolveUtc(b.date, t, b.tzId, b.manualOffset);
+      const c = await engineChart({ ...req, datetime_utc: u.toISOString() });
+      const moon = c.grahas.find((g) => g.name === "MOON")!;
+      return { sign: moon.sign, nakshatra: moon.nakshatra };
+    };
+    const [start, end] = await Promise.all([moonAt("00:00:00"), moonAt("23:59:59")]);
+    result.moonRange = { start, end };
+  }
+  return result;
+}
+
+const chartRow = (result: KundaliResult) => ({
+  preset: result.chart.config.preset!,
+  ayanamsha: result.chart.config.ayanamsha!,
+  houseSystem: result.chart.config.house_system!,
+  nodeType: result.chart.config.node_type!,
+  config: result.chart.config,
+  engineVersion: result.chart.engine_version,
+  ephemerisVersion: result.chart.ephemeris_version,
+  resultJson: result as object,
+});
+
+/** Validate, compute through the engine, and store a new BirthRecord (+ Chart snapshot).
+ *  `clientId`: a Pandit's client record (spec §5); edits keep the original record's client. */
+export async function createKundali(userId: string, input: KundaliInput, clientId?: string) {
   const place = await db.place.findUnique({ where: { geonameId: input.geonameId } });
   if (!place) throw new Error("place not found");
 
@@ -54,35 +100,26 @@ export async function createKundali(userId: string, input: KundaliInput) {
     });
     if (!previous) throw new Error("cannot edit this kundali");
   }
+  if (!previous && clientId && !(await db.client.findFirst({ where: { id: clientId, panditId: userId } })))
+    throw new Error("client not found");
 
   const time = input.timeAccuracy === "UNKNOWN" ? NOON : input.time!.padEnd(8, ":00").slice(0, 8);
   const manual = input.offset ? parseOffset(input.offset) : null;
   const { utc, offsetSeconds, status } = resolveUtc(input.date, time, place.tzId, manual);
-  const req = {
-    datetime_utc: utc.toISOString(),
+  const calc: BirthCalc = {
+    date: input.date,
+    tzId: place.tzId,
+    manualOffset: manual,
     lat: place.lat,
     lon: place.lon,
-    config: DEFAULT_CONFIG as CalcConfig,
-    time_known: input.timeAccuracy !== "UNKNOWN",
+    unknownTime: input.timeAccuracy === "UNKNOWN",
   };
-
-  const [chart, dasha] = await Promise.all([engineChart(req), engineDasha(req)]);
-  const result: KundaliResult = { chart, dasha, tzStatus: status };
-
-  if (input.timeAccuracy === "UNKNOWN") {
-    const moonAt = async (t: string): Promise<MoonAt> => {
-      const { utc: u } = resolveUtc(input.date, t, place.tzId, manual);
-      const c = await engineChart({ ...req, datetime_utc: u.toISOString() });
-      const moon = c.grahas.find((g) => g.name === "MOON")!;
-      return { sign: moon.sign, nakshatra: moon.nakshatra };
-    };
-    const [start, end] = await Promise.all([moonAt("00:00:00"), moonAt("23:59:59")]);
-    result.moonRange = { start, end };
-  }
+  const result = await compute(calc, utc, status, DEFAULT_CONFIG);
 
   return db.birthRecord.create({
     data: {
       ownerUserId: userId,
+      clientId: previous ? previous.clientId : (clientId ?? null),
       name: input.name,
       birthDateLocal: new Date(`${input.date}T00:00:00Z`),
       birthTimeLocal: new Date(`1970-01-01T${time}Z`),
@@ -97,20 +134,41 @@ export async function createKundali(userId: string, input: KundaliInput) {
       datetimeUtc: utc,
       version: previous ? previous.version + 1 : 1,
       supersedesId: previous?.id,
-      charts: {
-        create: {
-          preset: chart.config.preset!,
-          ayanamsha: chart.config.ayanamsha!,
-          houseSystem: chart.config.house_system!,
-          nodeType: chart.config.node_type!,
-          config: chart.config,
-          engineVersion: chart.engine_version,
-          ephemerisVersion: chart.ephemeris_version,
-          resultJson: result as object,
-        },
-      },
+      charts: { create: chartRow(result) },
     },
+    include: { charts: { select: { id: true } } },
   });
+}
+
+// jsonb does not keep key order, so compare configs key by key.
+const sameConfig = (a: unknown, b: unknown) => {
+  const canon = (o: unknown) =>
+    JSON.stringify(Object.entries((o ?? {}) as Record<string, unknown>).sort(([x], [y]) => x.localeCompare(y)));
+  return canon(a) === canon(b);
+};
+
+/** Chart snapshot of an existing record with another config (config switcher). Charts are
+ *  never overwritten: an identical existing snapshot is reused, otherwise a new one is stored. */
+export async function createSnapshot(userId: string, birthRecordId: string, config: Partial<CalcConfig>) {
+  const record = await db.birthRecord.findFirst({
+    where: { id: birthRecordId, ownerUserId: userId },
+    include: { charts: { select: { id: true, config: true } } },
+  });
+  if (!record) throw new Error("kundali not found");
+  const calc: BirthCalc = {
+    date: dateOnly(record.birthDateLocal),
+    tzId: record.tzId,
+    manualOffset: record.offsetSource === "MANUAL" ? record.utcOffsetSeconds : null,
+    lat: record.lat,
+    lon: record.lon,
+    unknownTime: record.timeAccuracy === "UNKNOWN",
+  };
+  const previous = (await db.chart.findFirst({ where: { birthRecordId }, orderBy: { createdAt: "asc" } }))
+    ?.resultJson as unknown as KundaliResult | undefined;
+  const result = await compute(calc, record.datetimeUtc, previous?.tzStatus ?? "ok", config);
+  const same = record.charts.find((c) => sameConfig(c.config, result.chart.config));
+  if (same) return same.id;
+  return (await db.chart.create({ data: { birthRecordId: record.id, ...chartRow(result) }, select: { id: true } })).id;
 }
 
 /** A user's own record with its newest chart, or null. */

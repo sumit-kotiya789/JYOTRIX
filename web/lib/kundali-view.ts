@@ -70,3 +70,13 @@ export const formatDms = (deg: number, num: (n: number) => string) => {
   const m = total % 60;
   return `${num(d)}° ${num(m).padStart(2, num(0))}′`;
 };
+
+/** Degrees as D° MM′ SS″ (seconds truncated), for technical tables. */
+export const formatDmsSec = (deg: number, num: (n: number) => string) => {
+  const total = Math.floor(deg * 3600 + 1e-6);
+  const d = Math.floor(total / 3600);
+  const m = Math.floor(total / 60) % 60;
+  const s = total % 60;
+  const two = (n: number) => num(n).padStart(2, num(0));
+  return `${num(d)}° ${two(m)}′ ${two(s)}″`;
+};

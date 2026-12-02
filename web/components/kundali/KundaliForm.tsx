@@ -23,7 +23,15 @@ const EMPTY: KundaliFormInitial = { name: "", date: "", time: "", timeAccuracy: 
 /** `match`: created from the Matching page; return there with this Kundali preselected. */
 export type MatchReturn = { role: "groom" | "bride"; other?: string };
 
-export function KundaliForm({ initial = EMPTY, match }: { initial?: KundaliFormInitial; match?: MatchReturn }) {
+export function KundaliForm({
+  initial = EMPTY,
+  match,
+  clientId,
+}: {
+  initial?: KundaliFormInitial;
+  match?: MatchReturn;
+  clientId?: string; // Pandit: new birth record for this client
+}) {
   const t = useTranslations("kundali");
   const locale = useLocale();
   const [state, action, pending] = useActionState(saveKundali.bind(null, locale), undefined);
@@ -52,6 +60,7 @@ export function KundaliForm({ initial = EMPTY, match }: { initial?: KundaliFormI
   return (
     <form action={action} className="space-y-4" noValidate>
       {initial.supersedesId && <input type="hidden" name="supersedesId" value={initial.supersedesId} />}
+      {clientId && <input type="hidden" name="clientId" value={clientId} />}
       {match && <input type="hidden" name="matchRole" value={match.role} />}
       {match?.other && <input type="hidden" name="matchOther" value={match.other} />}
       <Field label={t("name")}>
