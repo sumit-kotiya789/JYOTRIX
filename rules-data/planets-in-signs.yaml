@@ -1,0 +1,135 @@
+# jyotrix-rules: planet in sidereal sign (rasi 1 = Aries .. 12 = Pisces).
+# DRAFT written by Claude as plain-language summaries of commonly taught themes.
+# No classical citation has been checked: every entry is source: unverified, status: draft.
+# Dignities mentioned (exaltation / debilitation / own sign) are the commonly taught ones for
+# the seven visible planets. Rahu/Ketu dignities differ between traditions and are not stated:
+# TODO(astro-verify).
+meta:
+  status: draft
+  source: unverified
+
+SUN:
+  1: { source: unverified, status: draft, en: "Traditionally exalted here: confident, pioneering and energetic, with strong will and leadership.", hi: "परंपरागत रूप से उच्च: आत्मविश्वासी, अग्रणी और ऊर्जावान; दृढ़ इच्छाशक्ति और नेतृत्व।" }
+  2: { source: unverified, status: draft, en: "Steady, practical and determined; values security and builds resources patiently.", hi: "स्थिर, व्यावहारिक और दृढ़; सुरक्षा को महत्व देता है और धैर्य से संसाधन बनाता है।" }
+  3: { source: unverified, status: draft, en: "Curious, articulate and versatile; expresses authority through ideas and communication.", hi: "जिज्ञासु, वाक्पटु और बहुमुखी; विचारों और संवाद से अधिकार प्रकट करता है।" }
+  4: { source: unverified, status: draft, en: "Protective and emotional; sense of self is tied to family and home.", hi: "रक्षक और भावुक; आत्म-भाव परिवार और घर से जुड़ा रहता है।" }
+  5: { source: unverified, status: draft, en: "In its own sign: dignified, generous and creative, with natural presence.", hi: "स्वराशि में: गरिमामय, उदार और रचनात्मक, स्वाभाविक प्रभाव के साथ।" }
+  6: { source: unverified, status: draft, en: "Analytical, service-minded and precise; leadership through competence and detail.", hi: "विश्लेषणात्मक, सेवाभावी और सटीक; योग्यता और बारीकी से नेतृत्व।" }
+  7: { source: unverified, status: draft, en: "Traditionally debilitated here: self-expression leans on others' approval; learning to stand firm helps.", hi: "परंपरागत रूप से नीच: आत्म-अभिव्यक्ति दूसरों की स्वीकृति पर टिकती है; दृढ़ता सीखना सहायक है।" }
+  8: { source: unverified, status: draft, en: "Intense, determined and private; strength shows in crises and research.", hi: "तीव्र, दृढ़ और निजी स्वभाव; संकट और शोध में बल दिखता है।" }
+  9: { source: unverified, status: draft, en: "Principled, philosophical and inspiring; leadership through ideals and teaching.", hi: "सिद्धांतवादी, दार्शनिक और प्रेरक; आदर्शों और शिक्षण से नेतृत्व।" }
+  10: { source: unverified, status: draft, en: "Ambitious, disciplined and status-conscious; builds authority step by step.", hi: "महत्वाकांक्षी, अनुशासित और प्रतिष्ठा के प्रति सजग; धीरे-धीरे अधिकार बनाता है।" }
+  11: { source: unverified, status: draft, en: "Independent, humanitarian and original; expresses self through groups and causes.", hi: "स्वतंत्र, मानवतावादी और मौलिक; समूहों और उद्देश्यों से आत्म-अभिव्यक्ति।" }
+  12: { source: unverified, status: draft, en: "Compassionate, imaginative and spiritual; ego is softened by sensitivity.", hi: "करुणामय, कल्पनाशील और आध्यात्मिक; संवेदनशीलता से अहं कोमल होता है।" }
+
+MOON:
+  1: { source: unverified, status: draft, en: "Quick emotional responses, enthusiasm and impatience; feelings are expressed directly.", hi: "त्वरित भावनात्मक प्रतिक्रिया, उत्साह और अधीरता; भावनाएँ सीधे प्रकट होती हैं।" }
+  2: { source: unverified, status: draft, en: "Traditionally exalted here: emotionally steady, content and fond of comfort.", hi: "परंपरागत रूप से उच्च: भावनात्मक रूप से स्थिर, संतुष्ट और सुख-प्रिय।" }
+  3: { source: unverified, status: draft, en: "Curious, chatty mind that needs variety and mental stimulation.", hi: "जिज्ञासु, बातूनी मन जिसे विविधता और मानसिक उत्तेजना चाहिए।" }
+  4: { source: unverified, status: draft, en: "In its own sign: nurturing, intuitive and deeply attached to family.", hi: "स्वराशि में: पालनकर्ता, अंतर्ज्ञानी और परिवार से गहरा जुड़ाव।" }
+  5: { source: unverified, status: draft, en: "Warm, proud and generous feelings; needs appreciation and creative outlets.", hi: "उष्ण, स्वाभिमानी और उदार भावनाएँ; सराहना और रचनात्मक अभिव्यक्ति की आवश्यकता।" }
+  6: { source: unverified, status: draft, en: "Practical, detail-oriented feelings; may worry, finds calm in useful work.", hi: "व्यावहारिक, बारीकी-प्रिय भावनाएँ; चिंता संभव, उपयोगी कार्य में शांति मिलती है।" }
+  7: { source: unverified, status: draft, en: "Seeks harmony and companionship; emotional balance depends on fair relationships.", hi: "सामंजस्य और साथ की चाह; भावनात्मक संतुलन न्यायपूर्ण संबंधों पर निर्भर।" }
+  8: { source: unverified, status: draft, en: "Traditionally debilitated here: intense, private emotions; resilience grows through self-understanding.", hi: "परंपरागत रूप से नीच: तीव्र, गोपनीय भावनाएँ; आत्म-समझ से सहनशक्ति बढ़ती है।" }
+  9: { source: unverified, status: draft, en: "Optimistic, idealistic and freedom-loving; faith steadies the mind.", hi: "आशावादी, आदर्शवादी और स्वतंत्रता-प्रिय; आस्था मन को स्थिर करती है।" }
+  10: { source: unverified, status: draft, en: "Reserved, responsible feelings; emotional security comes from achievement.", hi: "संयमित, उत्तरदायी भावनाएँ; उपलब्धि से भावनात्मक सुरक्षा मिलती है।" }
+  11: { source: unverified, status: draft, en: "Friendly, detached and idealistic; feels at home in groups and causes.", hi: "मित्रवत, तटस्थ और आदर्शवादी; समूहों और उद्देश्यों में सहज।" }
+  12: { source: unverified, status: draft, en: "Highly sensitive, compassionate and imaginative; needs quiet time to recharge.", hi: "अत्यंत संवेदनशील, करुणामय और कल्पनाशील; ऊर्जा पाने के लिए शांत समय चाहिए।" }
+
+MARS:
+  1: { source: unverified, status: draft, en: "In its own sign: direct, courageous and quick to act; a natural initiator.", hi: "स्वराशि में: स्पष्टवादी, साहसी और शीघ्र कार्य करने वाला; स्वाभाविक पहलकर्ता।" }
+  2: { source: unverified, status: draft, en: "Determined and persistent; energy goes into building resources and comfort.", hi: "दृढ़ और लगनशील; ऊर्जा संसाधन और सुख बनाने में लगती है।" }
+  3: { source: unverified, status: draft, en: "Energetic mind, sharp debate and many simultaneous projects.", hi: "ऊर्जावान मन, तीखी बहस और एक साथ अनेक परियोजनाएँ।" }
+  4: { source: unverified, status: draft, en: "Traditionally debilitated here: energy is emotional and may be reactive; channelling it protects home peace.", hi: "परंपरागत रूप से नीच: ऊर्जा भावुक और प्रतिक्रियाशील हो सकती है; इसे सही दिशा देना घरेलू शांति बचाता है।" }
+  5: { source: unverified, status: draft, en: "Confident, dramatic and bold; enjoys leadership and competition.", hi: "आत्मविश्वासी, नाटकीय और साहसी; नेतृत्व और प्रतिस्पर्धा में आनंद।" }
+  6: { source: unverified, status: draft, en: "Precise, methodical action; good at technical skills and problem-solving.", hi: "सटीक, व्यवस्थित कार्य; तकनीकी कौशल और समस्या-समाधान में कुशल।" }
+  7: { source: unverified, status: draft, en: "Energy directed toward partners and negotiation; balance between assertion and diplomacy.", hi: "ऊर्जा साथी और वार्ता की ओर; दृढ़ता और कूटनीति का संतुलन।" }
+  8: { source: unverified, status: draft, en: "In its own sign: intense, strategic and resilient under pressure.", hi: "स्वराशि में: तीव्र, रणनीतिक और दबाव में भी सहनशील।" }
+  9: { source: unverified, status: draft, en: "Fights for ideals and beliefs; adventurous and outspoken.", hi: "आदर्शों और आस्था के लिए संघर्ष; साहसिक और मुखर।" }
+  10: { source: unverified, status: draft, en: "Traditionally exalted here: disciplined ambition and effective, sustained action.", hi: "परंपरागत रूप से उच्च: अनुशासित महत्वाकांक्षा और प्रभावी, निरंतर कार्य।" }
+  11: { source: unverified, status: draft, en: "Energy for reforms, groups and innovation; independent methods.", hi: "सुधार, समूहों और नवाचार के लिए ऊर्जा; स्वतंत्र कार्यशैली।" }
+  12: { source: unverified, status: draft, en: "Energy turns inward or toward service; works best with a sense of purpose.", hi: "ऊर्जा अंतर्मुखी या सेवा की ओर; उद्देश्य-बोध के साथ सर्वश्रेष्ठ कार्य।" }
+
+MERCURY:
+  1: { source: unverified, status: draft, en: "Fast, direct thinking and quick decisions; may speak before reflecting.", hi: "तेज, स्पष्ट सोच और शीघ्र निर्णय; सोचने से पहले बोलना संभव।" }
+  2: { source: unverified, status: draft, en: "Practical, steady mind with a talent for finance and commerce.", hi: "व्यावहारिक, स्थिर बुद्धि; वित्त और वाणिज्य में प्रतिभा।" }
+  3: { source: unverified, status: draft, en: "In its own sign: versatile, witty and skilled in communication.", hi: "स्वराशि में: बहुमुखी, विनोदी और संवाद में कुशल।" }
+  4: { source: unverified, status: draft, en: "Thinking coloured by feelings and memory; good recall and intuition.", hi: "सोच पर भावनाओं और स्मृति का प्रभाव; अच्छी स्मरणशक्ति और अंतर्ज्ञान।" }
+  5: { source: unverified, status: draft, en: "Confident, creative expression; enjoys presenting and teaching.", hi: "आत्मविश्वासी, रचनात्मक अभिव्यक्ति; प्रस्तुति और अध्यापन में आनंद।" }
+  6: { source: unverified, status: draft, en: "Traditionally exalted and own sign: analytical, precise and practical intelligence.", hi: "परंपरागत रूप से उच्च व स्वराशि: विश्लेषणात्मक, सटीक और व्यावहारिक बुद्धि।" }
+  7: { source: unverified, status: draft, en: "Diplomatic, balanced thinking; good at negotiation and mediation.", hi: "कूटनीतिक, संतुलित सोच; वार्ता और मध्यस्थता में कुशल।" }
+  8: { source: unverified, status: draft, en: "Probing, investigative mind; drawn to research and hidden information.", hi: "गहराई तक जाने वाली, अन्वेषी बुद्धि; शोध और गुप्त जानकारी की ओर आकर्षण।" }
+  9: { source: unverified, status: draft, en: "Broad, philosophical thinking; interest in law, religion or higher studies.", hi: "व्यापक, दार्शनिक सोच; कानून, धर्म या उच्च शिक्षा में रुचि।" }
+  10: { source: unverified, status: draft, en: "Methodical, practical thinking geared to planning and administration.", hi: "व्यवस्थित, व्यावहारिक सोच जो योजना और प्रशासन के अनुकूल है।" }
+  11: { source: unverified, status: draft, en: "Original, scientific thinking; comfortable with technology and new ideas.", hi: "मौलिक, वैज्ञानिक सोच; तकनीक और नए विचारों के साथ सहज।" }
+  12: { source: unverified, status: draft, en: "Traditionally debilitated here: intuitive and imaginative rather than logical; structure helps focus.", hi: "परंपरागत रूप से नीच: तर्क के बजाय अंतर्ज्ञानी और कल्पनाशील; व्यवस्था ध्यान केंद्रित करने में सहायक।" }
+
+JUPITER:
+  1: { source: unverified, status: draft, en: "Enthusiastic, pioneering wisdom; teaches by example and initiative.", hi: "उत्साही, अग्रणी विवेक; उदाहरण और पहल से सिखाता है।" }
+  2: { source: unverified, status: draft, en: "Values-driven prosperity; wise with resources and fond of good living.", hi: "मूल्यों पर आधारित समृद्धि; संसाधनों में विवेकी और अच्छे जीवन का प्रेमी।" }
+  3: { source: unverified, status: draft, en: "Knowledge through communication and many interests; may scatter focus.", hi: "संवाद और अनेक रुचियों से ज्ञान; ध्यान बिखर सकता है।" }
+  4: { source: unverified, status: draft, en: "Traditionally exalted here: kind, protective and emotionally wise.", hi: "परंपरागत रूप से उच्च: दयालु, रक्षक और भावनात्मक रूप से विवेकी।" }
+  5: { source: unverified, status: draft, en: "Generous, warm-hearted and confident in sharing knowledge.", hi: "उदार, स्नेही और ज्ञान बाँटने में आत्मविश्वासी।" }
+  6: { source: unverified, status: draft, en: "Practical wisdom shown through service, health or detailed work.", hi: "सेवा, स्वास्थ्य या बारीक कार्य से प्रकट व्यावहारिक विवेक।" }
+  7: { source: unverified, status: draft, en: "Fair-minded and diplomatic; values just and balanced relationships.", hi: "न्यायप्रिय और कूटनीतिक; न्यायपूर्ण और संतुलित संबंधों को महत्व।" }
+  8: { source: unverified, status: draft, en: "Deep, research-oriented wisdom; interest in hidden knowledge.", hi: "गहन, शोधपरक विवेक; गुप्त ज्ञान में रुचि।" }
+  9: { source: unverified, status: draft, en: "In its own sign: philosophical, ethical and inspiring teacher.", hi: "स्वराशि में: दार्शनिक, नैतिक और प्रेरक शिक्षक।" }
+  10: { source: unverified, status: draft, en: "Traditionally debilitated here: wisdom becomes very practical; ethics need conscious upkeep.", hi: "परंपरागत रूप से नीच: विवेक अत्यंत व्यावहारिक हो जाता है; नैतिकता का सजग पालन आवश्यक।" }
+  11: { source: unverified, status: draft, en: "Humanitarian ideals and progressive thinking; wisdom shared in groups.", hi: "मानवतावादी आदर्श और प्रगतिशील सोच; समूहों में ज्ञान का प्रसार।" }
+  12: { source: unverified, status: draft, en: "In its own sign: compassionate, spiritual and charitable.", hi: "स्वराशि में: करुणामय, आध्यात्मिक और दानशील।" }
+
+VENUS:
+  1: { source: unverified, status: draft, en: "Passionate and spontaneous in love; attracted to bold experiences.", hi: "प्रेम में उत्साही और सहज; साहसिक अनुभवों की ओर आकर्षण।" }
+  2: { source: unverified, status: draft, en: "In its own sign: sensual, loyal and fond of beauty and comfort.", hi: "स्वराशि में: इंद्रिय-सुख प्रिय, निष्ठावान और सौंदर्य व सुविधा का प्रेमी।" }
+  3: { source: unverified, status: draft, en: "Playful, witty charm; enjoys conversation and variety in friendships.", hi: "विनोदी, चतुर आकर्षण; बातचीत और मित्रता में विविधता प्रिय।" }
+  4: { source: unverified, status: draft, en: "Tender, nurturing affection; loves a beautiful, comfortable home.", hi: "कोमल, पालनकारी स्नेह; सुंदर, सुखद घर से प्रेम।" }
+  5: { source: unverified, status: draft, en: "Generous, dramatic romance and love of art and entertainment.", hi: "उदार, नाटकीय प्रेम तथा कला और मनोरंजन से लगाव।" }
+  6: { source: unverified, status: draft, en: "Traditionally debilitated here: shows love through practical care; may be self-critical in relationships.", hi: "परंपरागत रूप से नीच: व्यावहारिक देखभाल से प्रेम प्रकट; संबंधों में आत्म-आलोचना संभव।" }
+  7: { source: unverified, status: draft, en: "In its own sign: graceful, diplomatic and partnership-oriented.", hi: "स्वराशि में: सुरुचिपूर्ण, कूटनीतिक और साझेदारी-प्रधान।" }
+  8: { source: unverified, status: draft, en: "Intense, private and deeply bonding affections.", hi: "तीव्र, निजी और गहरे बंधन वाला स्नेह।" }
+  9: { source: unverified, status: draft, en: "Idealistic, adventurous love; enjoys culture and travel.", hi: "आदर्शवादी, साहसिक प्रेम; संस्कृति और यात्रा में आनंद।" }
+  10: { source: unverified, status: draft, en: "Loyal, responsible affection; values stability in love and work.", hi: "निष्ठावान, उत्तरदायी स्नेह; प्रेम और कार्य में स्थिरता को महत्व।" }
+  11: { source: unverified, status: draft, en: "Friendly, unconventional affection; values freedom in relationships.", hi: "मित्रवत, असामान्य स्नेह; संबंधों में स्वतंत्रता को महत्व।" }
+  12: { source: unverified, status: draft, en: "Traditionally exalted here: devoted, compassionate and artistic love.", hi: "परंपरागत रूप से उच्च: समर्पित, करुणामय और कलात्मक प्रेम।" }
+
+SATURN:
+  1: { source: unverified, status: draft, en: "Traditionally debilitated here: impatience with limits; lasting results come from steady discipline.", hi: "परंपरागत रूप से नीच: सीमाओं से अधीरता; स्थायी परिणाम निरंतर अनुशासन से आते हैं।" }
+  2: { source: unverified, status: draft, en: "Patient, practical and steady accumulation; values reliability.", hi: "धैर्यवान, व्यावहारिक और स्थिर संचय; विश्वसनीयता को महत्व।" }
+  3: { source: unverified, status: draft, en: "Serious, structured thinking; good for disciplined study and writing.", hi: "गंभीर, व्यवस्थित सोच; अनुशासित अध्ययन और लेखन के लिए अच्छा।" }
+  4: { source: unverified, status: draft, en: "Emotional reserve and family responsibilities; security is built over time.", hi: "भावनात्मक संयम और पारिवारिक जिम्मेदारियाँ; सुरक्षा समय के साथ बनती है।" }
+  5: { source: unverified, status: draft, en: "Wish for recognition balanced with duty; leadership through hard work.", hi: "पहचान की चाह और कर्तव्य का संतुलन; परिश्रम से नेतृत्व।" }
+  6: { source: unverified, status: draft, en: "Methodical, hardworking and thorough; excellent for detailed tasks.", hi: "व्यवस्थित, परिश्रमी और गहन; बारीक कार्यों के लिए उत्कृष्ट।" }
+  7: { source: unverified, status: draft, en: "Traditionally exalted here: fair, patient and committed; strong sense of justice.", hi: "परंपरागत रूप से उच्च: न्यायप्रिय, धैर्यवान और प्रतिबद्ध; न्याय का प्रबल बोध।" }
+  8: { source: unverified, status: draft, en: "Endurance and depth; learns through challenges and transformation.", hi: "सहनशीलता और गहराई; चुनौतियों और परिवर्तन से सीख।" }
+  9: { source: unverified, status: draft, en: "Traditional, practical beliefs; wisdom gained slowly through experience.", hi: "पारंपरिक, व्यावहारिक आस्था; अनुभव से धीरे-धीरे प्राप्त विवेक।" }
+  10: { source: unverified, status: draft, en: "In its own sign: ambitious, organised and persistent.", hi: "स्वराशि में: महत्वाकांक्षी, संगठित और लगनशील।" }
+  11: { source: unverified, status: draft, en: "In its own sign: systematic, socially conscious and reform-minded.", hi: "स्वराशि में: व्यवस्थित, सामाजिक रूप से जागरूक और सुधारवादी।" }
+  12: { source: unverified, status: draft, en: "Inner discipline, solitude and service; responsibilities behind the scenes.", hi: "आंतरिक अनुशासन, एकांत और सेवा; परदे के पीछे की जिम्मेदारियाँ।" }
+
+RAHU:
+  1: { source: unverified, status: draft, en: "Restless drive for new experiences and recognition; bold, impulsive ambition.", hi: "नए अनुभवों और पहचान की बेचैन चाह; साहसी, आवेगी महत्वाकांक्षा।" }
+  2: { source: unverified, status: draft, en: "Strong desire for wealth, comfort and material security.", hi: "धन, सुख और भौतिक सुरक्षा की प्रबल इच्छा।" }
+  3: { source: unverified, status: draft, en: "Curious, clever and drawn to media, technology and communication.", hi: "जिज्ञासु, चतुर और मीडिया, तकनीक व संवाद की ओर आकर्षित।" }
+  4: { source: unverified, status: draft, en: "Emotional restlessness; longing for an ideal home or belonging.", hi: "भावनात्मक बेचैनी; आदर्श घर या अपनेपन की लालसा।" }
+  5: { source: unverified, status: draft, en: "Hunger for attention, creativity and influence.", hi: "ध्यान, रचनात्मकता और प्रभाव की तीव्र चाह।" }
+  6: { source: unverified, status: draft, en: "Obsessive about perfection, health or work methods; strong analytical drive.", hi: "पूर्णता, स्वास्थ्य या कार्य-पद्धति को लेकर अत्यधिक लगाव; प्रबल विश्लेषणात्मक प्रवृत्ति।" }
+  7: { source: unverified, status: draft, en: "Strong focus on partnerships and social image; unusual relationships possible.", hi: "साझेदारी और सामाजिक छवि पर प्रबल ध्यान; असामान्य संबंध संभव।" }
+  8: { source: unverified, status: draft, en: "Fascination with secrets, power and transformation; intensity needs grounding.", hi: "रहस्य, शक्ति और परिवर्तन के प्रति आकर्षण; तीव्रता को संतुलन चाहिए।" }
+  9: { source: unverified, status: draft, en: "Seeks unconventional philosophies, distant travel and new beliefs.", hi: "असामान्य दर्शन, दूर की यात्राएँ और नई मान्यताओं की खोज।" }
+  10: { source: unverified, status: draft, en: "Intense career ambition and desire for status.", hi: "करियर की तीव्र महत्वाकांक्षा और प्रतिष्ठा की चाह।" }
+  11: { source: unverified, status: draft, en: "Drawn to large networks, technology and collective goals.", hi: "बड़े संपर्क-जाल, तकनीक और सामूहिक लक्ष्यों की ओर आकर्षण।" }
+  12: { source: unverified, status: draft, en: "Longing for escape, foreign lands or spiritual experiences.", hi: "पलायन, विदेश या आध्यात्मिक अनुभवों की लालसा।" }
+
+KETU:
+  1: { source: unverified, status: draft, en: "Independent, instinctive action with little need for approval.", hi: "स्वतंत्र, सहज कर्म; स्वीकृति की कम आवश्यकता।" }
+  2: { source: unverified, status: draft, en: "Detachment from possessions; simple tastes or irregular finances.", hi: "संपत्ति से विरक्ति; सरल रुचियाँ या अनियमित वित्त।" }
+  3: { source: unverified, status: draft, en: "Intuitive rather than talkative; skill that seems inborn.", hi: "वाचाल के बजाय अंतर्ज्ञानी; जन्मजात-सा कौशल।" }
+  4: { source: unverified, status: draft, en: "Emotional detachment; seeks inner rather than outer security.", hi: "भावनात्मक विरक्ति; बाहरी के बजाय आंतरिक सुरक्षा की खोज।" }
+  5: { source: unverified, status: draft, en: "Creative intuition with little need for applause.", hi: "रचनात्मक अंतर्ज्ञान, प्रशंसा की कम आवश्यकता।" }
+  6: { source: unverified, status: draft, en: "Natural ability to analyse and heal; detachment from routine worries.", hi: "विश्लेषण और उपचार की स्वाभाविक क्षमता; दैनिक चिंताओं से विरक्ति।" }
+  7: { source: unverified, status: draft, en: "Independence within relationships; partnerships may feel karmic.", hi: "संबंधों में स्वतंत्रता; साझेदारी कर्मगत लग सकती है।" }
+  8: { source: unverified, status: draft, en: "Deep intuition and natural interest in the occult.", hi: "गहन अंतर्ज्ञान और गूढ़ विद्या में स्वाभाविक रुचि।" }
+  9: { source: unverified, status: draft, en: "Personal, inner spirituality beyond dogma.", hi: "मत-मतांतरों से परे व्यक्तिगत, आंतरिक आध्यात्मिकता।" }
+  10: { source: unverified, status: draft, en: "Detachment from status; work driven by purpose rather than position.", hi: "प्रतिष्ठा से विरक्ति; पद के बजाय उद्देश्य से प्रेरित कार्य।" }
+  11: { source: unverified, status: draft, en: "Few close friends; detachment from social ambitions.", hi: "कुछ घनिष्ठ मित्र; सामाजिक महत्वाकांक्षाओं से विरक्ति।" }
+  12: { source: unverified, status: draft, en: "Strong pull toward meditation, solitude and liberation.", hi: "ध्यान, एकांत और मुक्ति की ओर प्रबल खिंचाव।" }

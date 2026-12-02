@@ -15,8 +15,9 @@ Spec: [docs/SPEC.md](docs/SPEC.md). **Amendments table at its top overrides the 
 - `npm test` — engine ruff/mypy/pytest + web eslint/prettier/prisma validate/tsc/vitest
 - `npm run test:e2e` — Playwright, mobile + desktop
 - `npm run db:start` / `db:stop` / `db:status` — local Postgres cluster
+- `npm run geo:import` — GeoNames places; `npm run mail` — Mailpit (also started by `npm run dev`)
 - `cd web && npx prisma migrate dev --name <x>` — new migration (PowerShell npm drops `--` args)
 - After engine API changes: `cd engine && uv run python scripts/export_openapi.py`, then `cd web && npm run gen:engine`
 
 ## Next.js 16.4 notes
-Cache Components + Partial Prerendering are on. Read `web/node_modules/next/dist/docs/` before using unfamiliar APIs. Locale comes from `next/root-params`; dynamic data (cookies, fetch) must sit inside `<Suspense>`. Theme is applied by an inline head script from cookies so pages stay static.
+Cache Components + Partial Prerendering are on. Read `web/node_modules/next/dist/docs/` before using unfamiliar APIs. Locale comes from `next/root-params`; dynamic data (cookies, fetch) must sit inside `<Suspense>`. Theme is applied by an inline head script from cookies so pages stay static. Client hooks reading the URL (`usePathname`) must sit in a small `<Suspense>` leaf or the build fails on dynamic routes. `<Activity>` keeps earlier routes mounted but hidden: scope e2e locators to visible elements. Run e2e against `npm run build && npm run start` (dev compiles too slowly). Run vitest from PowerShell (Git Bash's `/h/` path loads vitest twice).

@@ -17,6 +17,7 @@
   html {
     background: var(--bg);
     color: var(--fg);
+    scroll-padding-top: 5rem; /* keep focused/anchored content clear of the sticky header */
     -webkit-tap-highlight-color: transparent;
   }
   body {
@@ -52,4 +53,11 @@
   box-shadow:
     inset 0 0 0 1px color-mix(in oklab, var(--accent) 6%, transparent),
     inset 0 0 28px -10px color-mix(in oklab, var(--accent) 35%, transparent);
+}
+
+/* Chart panel: both styles are server-rendered, the toggle hides one. */
+.chart-panel[data-style="north"] [data-chart="south"],
+.chart-panel[data-style="south"] [data-chart="north"],
+.chart-panel[data-deg="off"] .deg {
+  display: none;
 }

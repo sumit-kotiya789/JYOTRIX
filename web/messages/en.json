@@ -7,7 +7,10 @@
   "meta": {
     "description": "Vedic astrology for everyone and for professional Pandits: Kundali, Panchang and matching, in Hindi and English."
   },
-  "a11y": { "skip": "Skip to content", "home": "Jyotrix home" },
+  "a11y": {
+    "skip": "Skip to content",
+    "home": "Jyotrix home"
+  },
   "nav": {
     "label": "Main",
     "home": "Home",
@@ -17,19 +20,50 @@
     "saved": "Saved",
     "clients": "Clients"
   },
-  "home": { "modules": "Modules" },
-  "modules": {
-    "kundali": { "name": "Jyotrix Kundali", "desc": "Birth charts & calculations" },
-    "panchang": { "name": "Jyotrix Panchang", "desc": "Tithi, Muhurat & calendar" },
-    "pro": { "name": "Jyotrix Pro", "desc": "Professional astrologer suite" },
-    "api": { "name": "Jyotrix API", "desc": "Developer infrastructure" },
-    "learn": { "name": "Jyotrix Learn", "desc": "Astrology learning academy" },
-    "research": { "name": "Jyotrix Research", "desc": "Astronomy & astrology research" },
-    "connect": { "name": "Jyotrix Connect", "desc": "Pandit and user community" },
-    "ai": { "name": "Jyotrix AI", "desc": "Intelligent chart assistant" }
+  "home": {
+    "modules": "Modules"
   },
-  "status": { "soon": "Coming soon", "invite": "For astrologers — by invitation" },
-  "placeholder": { "body": "This section is being built. Coming soon." },
+  "modules": {
+    "kundali": {
+      "name": "Jyotrix Kundali",
+      "desc": "Birth charts & calculations"
+    },
+    "panchang": {
+      "name": "Jyotrix Panchang",
+      "desc": "Tithi, Muhurat & calendar"
+    },
+    "pro": {
+      "name": "Jyotrix Pro",
+      "desc": "Professional astrologer suite"
+    },
+    "api": {
+      "name": "Jyotrix API",
+      "desc": "Developer infrastructure"
+    },
+    "learn": {
+      "name": "Jyotrix Learn",
+      "desc": "Astrology learning academy"
+    },
+    "research": {
+      "name": "Jyotrix Research",
+      "desc": "Astronomy & astrology research"
+    },
+    "connect": {
+      "name": "Jyotrix Connect",
+      "desc": "Pandit and user community"
+    },
+    "ai": {
+      "name": "Jyotrix AI",
+      "desc": "Intelligent chart assistant"
+    }
+  },
+  "status": {
+    "soon": "Coming soon",
+    "invite": "For astrologers — by invitation"
+  },
+  "placeholder": {
+    "body": "This section is being built. Coming soon."
+  },
   "settings": {
     "open": "Settings",
     "title": "Appearance & language",
@@ -39,10 +73,198 @@
     "toggleMode": "Switch light / dark mode",
     "switchLanguage": "हिन्दी में देखें"
   },
-  "themes": { "terracotta": "Terracotta", "navy": "Midnight Navy", "sage": "Sage", "plum": "Plum Night" },
+  "themes": {
+    "terracotta": "Terracotta",
+    "navy": "Midnight Navy",
+    "sage": "Sage",
+    "plum": "Plum Night"
+  },
   "footer": {
     "engine": "Calculation engine",
     "source": "Source (AGPL-3.0)",
     "offline": "offline"
+  },
+  "astro": {
+    "grahas": {
+      "SUN": "Sun",
+      "MOON": "Moon",
+      "MARS": "Mars",
+      "MERCURY": "Mercury",
+      "JUPITER": "Jupiter",
+      "VENUS": "Venus",
+      "SATURN": "Saturn",
+      "RAHU": "Rahu",
+      "KETU": "Ketu"
+    },
+    "grahaShort": {
+      "SUN": "Su",
+      "MOON": "Mo",
+      "MARS": "Ma",
+      "MERCURY": "Me",
+      "JUPITER": "Ju",
+      "VENUS": "Ve",
+      "SATURN": "Sa",
+      "RAHU": "Ra",
+      "KETU": "Ke"
+    },
+    "signs": {
+      "1": "Aries",
+      "2": "Taurus",
+      "3": "Gemini",
+      "4": "Cancer",
+      "5": "Leo",
+      "6": "Virgo",
+      "7": "Libra",
+      "8": "Scorpio",
+      "9": "Sagittarius",
+      "10": "Capricorn",
+      "11": "Aquarius",
+      "12": "Pisces"
+    },
+    "nakshatras": {
+      "1": "Ashwini",
+      "2": "Bharani",
+      "3": "Krittika",
+      "4": "Rohini",
+      "5": "Mrigashira",
+      "6": "Ardra",
+      "7": "Punarvasu",
+      "8": "Pushya",
+      "9": "Ashlesha",
+      "10": "Magha",
+      "11": "Purva Phalguni",
+      "12": "Uttara Phalguni",
+      "13": "Hasta",
+      "14": "Chitra",
+      "15": "Swati",
+      "16": "Vishakha",
+      "17": "Anuradha",
+      "18": "Jyeshtha",
+      "19": "Mula",
+      "20": "Purva Ashadha",
+      "21": "Uttara Ashadha",
+      "22": "Shravana",
+      "23": "Dhanishta",
+      "24": "Shatabhisha",
+      "25": "Purva Bhadrapada",
+      "26": "Uttara Bhadrapada",
+      "27": "Revati"
+    },
+    "asc": "Ascendant",
+    "ascShort": "As",
+    "retro": "R"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signOut": "Sign out",
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 10 characters",
+    "forgot": "Forgot password?",
+    "noAccount": "New to Jyotrix?",
+    "haveAccount": "Already have an account?",
+    "checkEmailTitle": "Check your email",
+    "checkEmailBody": "We sent a confirmation link to {email}. Open it to activate your account.",
+    "resetTitle": "Reset password",
+    "resetSend": "Send reset link",
+    "resetSent": "If an account exists for that email, a reset link is on its way. It is valid for 1 hour.",
+    "newPassword": "New password",
+    "setPassword": "Set new password",
+    "passwordChanged": "Password changed. Please sign in.",
+    "working": "Please wait…",
+    "account": "Account",
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "credentials": "Email or password is incorrect.",
+      "unverified": "Please confirm your email first. We just sent a new link.",
+      "tooMany": "Too many attempts. Try again in 15 minutes.",
+      "exists": "An account with this email already exists.",
+      "weak": "Password must be 10–128 characters.",
+      "badLink": "This link is invalid or has expired. Request a new one."
+    }
+  },
+  "kundali": {
+    "newTitle": "New Kundali",
+    "name": "Name",
+    "date": "Date of birth",
+    "time": "Time of birth",
+    "accuracy": "How exact is the time?",
+    "accuracyEXACT": "Exact",
+    "accuracyAPPROX": "Approximate",
+    "accuracyUNKNOWN": "Unknown",
+    "place": "Place of birth",
+    "placeHint": "Type at least 2 letters",
+    "placeNone": "No matching place",
+    "offset": "UTC offset",
+    "offsetAuto": "From time zone database: {offset}",
+    "offsetManual": "Override (e.g. +04:51)",
+    "historicWarning": "Indian births before 1956 may have used local Bombay or Calcutta time, which the time zone database does not record. Check the offset and override it if needed.",
+    "tzNonexistent": "This clock time did not exist on that date (daylight saving started). The earlier offset was used.",
+    "tzAmbiguous": "This clock time occurred twice on that date (daylight saving ended). The first occurrence was used.",
+    "submit": "Create Kundali",
+    "saving": "Calculating…",
+    "save": "Save new version",
+    "editTitle": "Edit details (creates a new version)",
+    "errors": {
+      "name": "Please enter a name.",
+      "date": "Please enter a valid date between 1200 and 2399.",
+      "time": "Please enter the birth time, or choose \"Unknown\".",
+      "geonameId": "Please choose a place from the list.",
+      "offset": "Offset must look like +05:30 or -04:00.",
+      "form": "Please check the form.",
+      "timeAccuracy": "Please choose how exact the time is.",
+      "supersedesId": "This Kundali cannot be edited.",
+      "engine": "The calculation service is unavailable. Please try again shortly.",
+      "save": "Could not save. Please try again."
+    },
+    "savedTitle": "Saved Kundalis",
+    "empty": "No Kundalis yet.",
+    "createFirst": "Create your first Kundali",
+    "edit": "Edit",
+    "history": "History",
+    "version": "Version {n}",
+    "latest": "latest",
+    "olderVersion": "You are viewing an older version.",
+    "viewLatest": "View latest",
+    "born": "Born",
+    "offsetLabel": "UTC offset",
+    "manualOffset": "manual",
+    "warnUnknown": "Birth time unknown: computed for 12:00 local time. Ascendant, houses and Navamsa lagna are not shown; the North chart uses the Moon's sign as house 1.",
+    "warnApprox": "Birth time is approximate: ascendant, houses and dasha dates may shift.",
+    "moonUncertainSign": "Moon sign uncertain: {a} or {b}",
+    "moonUncertainNak": "Moon nakshatra uncertain: {a} or {b}",
+    "dashaUncertain": "Dasha uncertain: the Moon's nakshatra changes during this day, so the Mahadasha sequence itself may differ.",
+    "dashaApprox": "Dasha dates are approximate.",
+    "d1": "Rasi (D1)",
+    "d9": "Navamsa (D9)",
+    "moonChart": "Moon chart",
+    "north": "North Indian",
+    "south": "South Indian",
+    "degrees": "Degrees",
+    "planets": "Planets",
+    "graha": "Graha",
+    "sign": "Sign",
+    "degree": "Degree",
+    "nakshatra": "Nakshatra",
+    "pada": "Pada",
+    "lord": "Lord",
+    "house": "House",
+    "speed": "Speed",
+    "retrograde": "Retrograde",
+    "dasha": "Vimshottari Dasha",
+    "mahadasha": "Mahadasha",
+    "antardasha": "Antardasha",
+    "pratyantar": "Pratyantar",
+    "current": "Now",
+    "start": "Start",
+    "end": "End",
+    "balance": "Balance at birth: {years} years of {lord}",
+    "explanations": "Explanations",
+    "inHouse": "{graha} in house {house}",
+    "inSign": "{graha} in {sign}",
+    "draftNote": "Draft interpretation, under astrologer review.",
+    "open": "Open"
   }
 }

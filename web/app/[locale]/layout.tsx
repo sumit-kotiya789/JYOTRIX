@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { Cinzel, Cormorant_Garamond, Inter, Noto_Sans_Devanagari, Noto_Serif_Devanagari } from "next/font/google";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
@@ -33,6 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await rootLocale();
   if (!hasLocale(routing.locales, locale)) notFound();
+  const { auth, kundali, astro } = await getMessages();
   return (
     <html lang={locale} data-theme={DEFAULT_THEME} data-mode={DEFAULT_MODE} className={fonts} suppressHydrationWarning>
       <head>
@@ -40,7 +41,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
         <style dangerouslySetInnerHTML={{ __html: themeCss }} />
       </head>
       <body className="font-sans antialiased">
-        <NextIntlClientProvider messages={{}}>
+        <NextIntlClientProvider messages={{ auth, kundali, astro }}>
           <AppShell>{children}</AppShell>
         </NextIntlClientProvider>
       </body>

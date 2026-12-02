@@ -2,7 +2,14 @@
 // (npm run gen:engine). The web app never imports engine code (AGPL boundary).
 import type { components } from "./engine-types";
 
-export type EngineHealth = components["schemas"]["HealthResponse"];
+type S = components["schemas"];
+export type EngineHealth = S["HealthResponse"];
+export type CalcRequest = S["CalcRequest"];
+export type CalcConfig = S["CalcConfig"];
+export type ChartResult = S["ChartResponse"];
+export type DashaResult = S["DashaResponse"];
+export type DashaPeriod = S["DashaPeriod"];
+export type Graha = S["GrahaPosition"]["name"];
 
 const ENGINE_URL = process.env.ENGINE_URL ?? "http://localhost:8000";
 
@@ -14,3 +21,20 @@ export async function getEngineHealth(): Promise<EngineHealth | null> {
     return null;
   }
 }
+
+export class EngineError extends Error {}
+
+async function post<T>(path: string, body: CalcRequest): Promise<T> {
+  const res = await fetch(`${ENGINE_URL}${path}`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+    cache: "no-store",
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!res.ok) throw new EngineError(`engine ${path} ${res.status}: ${await res.text()}`);
+  return (await res.json()) as T;
+}
+
+export const engineChart = (body: CalcRequest) => post<ChartResult>("/v1/chart", body);
+export const engineDasha = (body: CalcRequest) => post<DashaResult>("/v1/dasha/vimshottari", body);

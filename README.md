@@ -30,16 +30,18 @@ Then `copy .env.example .env` and set the password in `DATABASE_URL`, plus `PGDA
 Daily use: `npm run db:start`, `npm run db:stop`, `npm run db:status` (data dir from `PGDATA_DIR`, port from `DATABASE_URL`, binaries from `PG_BIN`). The cluster does not auto-start after reboot. Logs: `<PGDATA_DIR>/log.txt`.
 
 ## Setup
-1. Local DB as above.
+1. Local DB as above. Also set in `.env`: `BETTER_AUTH_SECRET` (32 random bytes, base64), `BETTER_AUTH_URL`, `MAIL_FROM`, SMTP settings (defaults point at Mailpit).
 2. `npm run setup` — downloads the pinned Swiss Ephemeris files (SHA-256 verified), installs engine + web dependencies.
 3. `cd web && npx prisma migrate dev` — applies migrations. (In PowerShell, `npm run x -- --flag` drops the `--`; run Prisma directly when passing flags.)
-4. `npm run dev` — engine on http://localhost:8000 (health: `/v1/health`), web on http://localhost:3000.
+4. `npm run geo:import` — downloads GeoNames (about 26 MB into `geo/data/`, gitignored) and upserts about 723k places. Re-run any time; it never deletes places.
+5. Mailpit (dev email): download `mailpit-windows-amd64.zip` from https://github.com/axllent/mailpit/releases, check its SHA-256 against the release page, and extract `mailpit.exe` into `.tools/mailpit/`.
+6. `npm run db:start`, then `npm run dev` — engine http://localhost:8000 (health `/v1/health`), web http://localhost:3000, Mailpit http://localhost:8025 (verification and reset emails land here).
 
-GeoNames import (M2) and first-admin seed (M5) arrive in later milestones.
+First-admin seed arrives in M5.
 
 ## Tests
 - `npm test` — engine: ruff, mypy, pytest · web: eslint, prettier, prisma validate, tsc, vitest
-- `npm run test:e2e` — Playwright on mobile (Pixel 7) and desktop (1440×900). First time: `cd web && npx playwright install chromium`
+- `npm run test:e2e` — Playwright on mobile (Pixel 7) and desktop (1440×900) against a production build (`cd web && npm run build && npm run start`), with engine, Mailpit and the database running. First time: `cd web && npx playwright install chromium`. The setup step deletes earlier `e2e-*@jyotrix.test` accounts and resets rate-limit counters in the local database.
 
 ## Ephemeris
 Swiss Ephemeris `.se1` files (1200–2400 CE) are pinned to a commit of `aloistr/swisseph` with SHA-256 checksums in `engine/app/ephe_manifest.py`. `/v1/health` returns 503 if any file is missing or altered. The engine never uses the Moshier fallback.

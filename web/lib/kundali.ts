@@ -1,0 +1,145 @@
+import { z } from "zod";
+import { db } from "./db";
+import { type CalcConfig, type ChartResult, type DashaResult, engineChart, engineDasha } from "./engine-client";
+import type { OffsetSource, TimeAccuracy } from "./generated/prisma/client";
+import { localToUtc, localToUtcWithOffset, parseOffset, type TzStatus } from "./tz";
+
+export type MoonAt = { sign: number; nakshatra: number };
+export type KundaliResult = {
+  chart: ChartResult;
+  dasha: DashaResult;
+  tzStatus: TzStatus;
+  // UNKNOWN birth time: Moon at the first and last second of the local birth date
+  moonRange?: { start: MoonAt; end: MoonAt };
+};
+
+export const DEFAULT_CONFIG: Partial<CalcConfig> = { preset: "PARASHARI" };
+export const NOON = "12:00:00";
+
+export const kundaliInput = z
+  .object({
+    name: z.string().trim().min(1).max(100),
+    date: z.iso.date(),
+    time: z
+      .string()
+      .regex(/^\d{2}:\d{2}(:\d{2})?$/)
+      .optional()
+      .or(z.literal("")),
+    timeAccuracy: z.enum(["EXACT", "APPROX", "UNKNOWN"]),
+    geonameId: z.coerce.number().int().positive(),
+    offset: z.string().optional(), // manual UTC offset "+05:30"; empty = use tzdb
+    supersedesId: z.string().optional().or(z.literal("")),
+  })
+  .refine((v) => v.timeAccuracy === "UNKNOWN" || !!v.time, { path: ["time"], message: "time required" })
+  .refine((v) => !v.offset || parseOffset(v.offset) !== null, { path: ["offset"], message: "bad offset" })
+  .refine((v) => v.date >= "1200-01-01" && v.date <= "2399-12-31", { path: ["date"], message: "out of range" });
+
+export type KundaliInput = z.infer<typeof kundaliInput>;
+
+function resolveUtc(date: string, time: string, tzId: string, manual: number | null) {
+  if (manual !== null)
+    return { utc: localToUtcWithOffset(date, time, manual), offsetSeconds: manual, status: "ok" as TzStatus };
+  return localToUtc(date, time, tzId);
+}
+
+/** Validate, compute through the engine, and store a new BirthRecord (+ Chart snapshot). */
+export async function createKundali(userId: string, input: KundaliInput) {
+  const place = await db.place.findUnique({ where: { geonameId: input.geonameId } });
+  if (!place) throw new Error("place not found");
+
+  let previous = null;
+  if (input.supersedesId) {
+    previous = await db.birthRecord.findFirst({
+      where: { id: input.supersedesId, ownerUserId: userId, supersededBy: null },
+    });
+    if (!previous) throw new Error("cannot edit this kundali");
+  }
+
+  const time = input.timeAccuracy === "UNKNOWN" ? NOON : input.time!.padEnd(8, ":00").slice(0, 8);
+  const manual = input.offset ? parseOffset(input.offset) : null;
+  const { utc, offsetSeconds, status } = resolveUtc(input.date, time, place.tzId, manual);
+  const req = { datetime_utc: utc.toISOString(), lat: place.lat, lon: place.lon, config: DEFAULT_CONFIG as CalcConfig };
+
+  const [chart, dasha] = await Promise.all([engineChart(req), engineDasha(req)]);
+  const result: KundaliResult = { chart, dasha, tzStatus: status };
+
+  if (input.timeAccuracy === "UNKNOWN") {
+    const moonAt = async (t: string): Promise<MoonAt> => {
+      const { utc: u } = resolveUtc(input.date, t, place.tzId, manual);
+      const c = await engineChart({ ...req, datetime_utc: u.toISOString() });
+      const moon = c.grahas.find((g) => g.name === "MOON")!;
+      return { sign: moon.sign, nakshatra: moon.nakshatra };
+    };
+    const [start, end] = await Promise.all([moonAt("00:00:00"), moonAt("23:59:59")]);
+    result.moonRange = { start, end };
+  }
+
+  return db.birthRecord.create({
+    data: {
+      ownerUserId: userId,
+      name: input.name,
+      birthDateLocal: new Date(`${input.date}T00:00:00Z`),
+      birthTimeLocal: new Date(`1970-01-01T${time}Z`),
+      timeAccuracy: input.timeAccuracy as TimeAccuracy,
+      placeName: [place.name, place.admin1, place.country].filter(Boolean).join(", "),
+      geonameId: place.geonameId,
+      lat: place.lat,
+      lon: place.lon,
+      tzId: place.tzId,
+      utcOffsetSeconds: offsetSeconds,
+      offsetSource: (manual !== null ? "MANUAL" : "TZDB") as OffsetSource,
+      datetimeUtc: utc,
+      version: previous ? previous.version + 1 : 1,
+      supersedesId: previous?.id,
+      charts: {
+        create: {
+          preset: chart.config.preset!,
+          ayanamsha: chart.config.ayanamsha!,
+          houseSystem: chart.config.house_system!,
+          nodeType: chart.config.node_type!,
+          config: chart.config,
+          engineVersion: chart.engine_version,
+          ephemerisVersion: chart.ephemeris_version,
+          resultJson: result as object,
+        },
+      },
+    },
+  });
+}
+
+/** A user's own record with its newest chart, or null. */
+export async function getKundali(userId: string, id: string) {
+  const record = await db.birthRecord.findFirst({
+    where: { id, ownerUserId: userId },
+    include: {
+      charts: { orderBy: { createdAt: "desc" }, take: 1 },
+      supersededBy: { select: { id: true } },
+      place: true,
+    },
+  });
+  if (!record || record.charts.length === 0) return null;
+  return { record, chart: record.charts[0], result: record.charts[0].resultJson as unknown as KundaliResult };
+}
+
+export const listKundalis = (userId: string) =>
+  db.birthRecord.findMany({
+    where: { ownerUserId: userId, clientId: null, supersededBy: null },
+    orderBy: { createdAt: "desc" },
+  });
+
+/** All versions in the record's lineage, newest first. */
+export async function kundaliHistory(userId: string, id: string) {
+  // ponytail: loads the user's records to walk the chain in memory; fine for personal use,
+  // switch to a recursive CTE if Pandits accumulate thousands of records.
+  const all = await db.birthRecord.findMany({ where: { ownerUserId: userId } });
+  const byId = new Map(all.map((r) => [r.id, r]));
+  const successor = new Map(all.filter((r) => r.supersedesId).map((r) => [r.supersedesId!, r]));
+  let head = byId.get(id);
+  while (head && successor.has(head.id)) head = successor.get(head.id);
+  const out = [];
+  for (let n = head; n; n = n.supersedesId ? byId.get(n.supersedesId) : undefined) out.push(n);
+  return out;
+}
+
+export const dateOnly = (d: Date) => d.toISOString().slice(0, 10);
+export const timeOnly = (d: Date) => d.toISOString().slice(11, 19);

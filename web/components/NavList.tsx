@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export type NavEntry = { href: string; label: string; icon: ReactNode };
@@ -19,26 +19,40 @@ const STYLES = {
     link: "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm",
   },
 };
+type Variant = keyof typeof STYLES;
 
-export function NavList({ items, variant }: { items: NavEntry[]; variant: keyof typeof STYLES }) {
+function NavLink({ item, variant, active }: { item: NavEntry; variant: Variant; active: boolean }) {
+  return (
+    <Link
+      href={item.href}
+      aria-current={active ? "page" : undefined}
+      className={`${STYLES[variant].link} text-muted transition-colors hover:text-fg aria-[current=page]:bg-accent/12 aria-[current=page]:text-accent`}
+    >
+      {item.icon}
+      <span>{item.label}</span>
+    </Link>
+  );
+}
+
+// Reads the pathname, so it suspends on routes with unknown dynamic params; kept as a leaf.
+function ActiveNavLink({ item, variant, hrefs }: { item: NavEntry; variant: Variant; hrefs: string[] }) {
   const pathname = usePathname();
   // Longest matching prefix wins, so /kundali/matching highlights Matching, not Kundali.
-  const active = items
-    .filter((i) => pathname === i.href || (i.href !== "/" && pathname.startsWith(i.href + "/")))
-    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
-  const s = STYLES[variant];
+  const active = hrefs
+    .filter((h) => pathname === h || (h !== "/" && pathname.startsWith(h + "/")))
+    .sort((a, b) => b.length - a.length)[0];
+  return <NavLink item={item} variant={variant} active={active === item.href} />;
+}
+
+export function NavList({ items, variant }: { items: NavEntry[]; variant: Variant }) {
+  const hrefs = items.map((i) => i.href);
   return (
-    <ul className={s.list}>
+    <ul className={STYLES[variant].list}>
       {items.map((i) => (
         <li key={i.href}>
-          <Link
-            href={i.href}
-            aria-current={i.href === active ? "page" : undefined}
-            className={`${s.link} text-muted transition-colors hover:text-fg aria-[current=page]:bg-accent/12 aria-[current=page]:text-accent`}
-          >
-            {i.icon}
-            <span>{i.label}</span>
-          </Link>
+          <Suspense fallback={<NavLink item={i} variant={variant} active={false} />}>
+            <ActiveNavLink item={i} variant={variant} hrefs={hrefs} />
+          </Suspense>
         </li>
       ))}
     </ul>

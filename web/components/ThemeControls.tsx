@@ -1,9 +1,19 @@
 "use client";
 
 import { Contrast, Settings, X } from "lucide-react";
-import { useSyncExternalStore } from "react";
+import { Suspense, useSyncExternalStore, type ReactNode } from "react";
+import { savePrefs } from "@/app/[locale]/actions";
 import { Link, usePathname } from "@/i18n/navigation";
-import { DEFAULT_MODE, DEFAULT_THEME, MODE_COOKIE, PALETTES, THEME_COOKIE, THEMES } from "@/lib/themes";
+import {
+  DEFAULT_MODE,
+  DEFAULT_THEME,
+  MODE_COOKIE,
+  PALETTES,
+  THEME_COOKIE,
+  THEMES,
+  type Mode,
+  type Theme,
+} from "@/lib/themes";
 
 const html = () => document.documentElement;
 const subscribe = (cb: () => void) => {
@@ -18,10 +28,41 @@ const useAttr = (name: "theme" | "mode", fallback: string) =>
     () => fallback,
   );
 
-// ponytail: cookie only until auth (M2) adds the per-user DB preference.
+// Cookie for this browser (read before first paint) + the signed-in user's profile.
 function save(name: "theme" | "mode", cookie: string, value: string) {
   html().dataset[name] = value;
   document.cookie = `${cookie}=${value}; path=/; max-age=31536000; samesite=lax`;
+  void savePrefs(name === "theme" ? { theme: value as Theme } : { themeMode: value as Mode });
+}
+
+type LocaleLinkProps = { locale: "en" | "hi"; className: string; label?: string; children: ReactNode };
+
+function LocaleLinkAt({ href, locale, className, label, children }: LocaleLinkProps & { href: string }) {
+  return (
+    <Link
+      href={href}
+      locale={locale}
+      lang={locale}
+      aria-label={label}
+      className={className}
+      onClick={() => void savePrefs({ locale })}
+    >
+      {children}
+    </Link>
+  );
+}
+
+// The current path is URL data: read it in a Suspense leaf; the fallback links to the home page.
+function CurrentPathLocaleLink(props: LocaleLinkProps) {
+  return <LocaleLinkAt href={usePathname()} {...props} />;
+}
+
+function LocaleLink(props: LocaleLinkProps) {
+  return (
+    <Suspense fallback={<LocaleLinkAt href="/" {...props} />}>
+      <CurrentPathLocaleLink {...props} />
+    </Suspense>
+  );
 }
 
 type Labels = {
@@ -45,19 +86,12 @@ export function ThemeControls({
 }) {
   const theme = useAttr("theme", DEFAULT_THEME);
   const mode = useAttr("mode", DEFAULT_MODE);
-  const pathname = usePathname();
   const btn = "grid size-11 place-items-center rounded-full text-accent hover:bg-accent/12";
   return (
     <div className="flex items-center gap-1">
-      <Link
-        href={pathname}
-        locale={otherLocale}
-        lang={otherLocale}
-        aria-label={otherLocaleName}
-        className={`${btn} text-sm font-medium`}
-      >
+      <LocaleLink locale={otherLocale} label={otherLocaleName} className={`${btn} text-sm font-medium`}>
         {otherLocale === "hi" ? "हिं" : "EN"}
-      </Link>
+      </LocaleLink>
       <button
         type="button"
         className={btn}
@@ -111,14 +145,12 @@ export function ThemeControls({
           })}
         </div>
         <h3 className="mt-4 text-sm text-muted">{labels.language}</h3>
-        <Link
-          href={pathname}
+        <LocaleLink
           locale={otherLocale}
-          lang={otherLocale}
           className="mt-2 block rounded-xl border border-line p-2 text-center text-sm hover:border-accent"
         >
           {otherLocaleName}
-        </Link>
+        </LocaleLink>
       </div>
     </div>
   );

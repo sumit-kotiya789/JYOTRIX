@@ -281,12 +281,15 @@ model MatchResult {
 }
 
 // GeoNames import (M2 adds search indexes).
+// GeoNames import (geo/import_geonames.py). nameHi: GeoNames "hi" alternate name, else a
+// Devanagari alternate name. Trigram indexes serve prefix/fuzzy autocomplete.
 model Place {
   geonameId    Int           @id
   name         String
   asciiName    String
-  altNamesHi   String?
+  nameHi       String?
   admin1       String?
+  admin1Hi     String?
   country      String        @db.Char(2)
   lat          Float
   lon          Float
@@ -295,5 +298,18 @@ model Place {
   users        User[]
   birthRecords BirthRecord[]
 
+  @@index([asciiName(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@index([nameHi(ops: raw("gin_trgm_ops"))], type: Gin)
   @@map("places")
+}
+
+// Better Auth rate limiting (storage: "database"); also per-email failed sign-in counters.
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@map("rate_limits")
 }

@@ -8,6 +8,8 @@
     "db:stop": "node --env-file=.env scripts/db.mjs stop",
     "db:status": "node --env-file=.env scripts/db.mjs status",
     "db:migrate": "cd web && npx prisma migrate dev",
+    "mail": ".tools\\mailpit\\mailpit.exe --smtp 127.0.0.1:1025 --listen 127.0.0.1:8025",
+    "geo:import": "python -I geo/import_geonames.py",
     "test": "npm run test:engine && npm run test:web",
     "test:engine": "cd engine && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest -q",
     "test:web": "cd web && npm run check",
